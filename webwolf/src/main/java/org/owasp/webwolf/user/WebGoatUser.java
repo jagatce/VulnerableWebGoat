@@ -25,7 +25,7 @@ public class WebGoatUser implements UserDetails {
 
     @Id
     private String username;
-    private String password;
+    private String passwordHash; // store ONLY the hashed password
     private String role = ROLE_USER;
     @Transient
     private User user;
@@ -35,7 +35,7 @@ public class WebGoatUser implements UserDetails {
 
     public WebGoatUser(String username, String password) {
         this.username = username;
-        this.password = password;
+        this.passwordHash = hashPassword(password);
         createUser();
     }
 
@@ -67,5 +67,3 @@ public class WebGoatUser implements UserDetails {
         return this.user.isEnabled();
     }
 }
-
-

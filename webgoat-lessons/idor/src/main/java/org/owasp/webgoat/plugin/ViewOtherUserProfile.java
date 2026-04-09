@@ -51,9 +51,12 @@
 //                //logged in
 //                String authUserId = (String)userSessionData.getValue("idor-authenticated-user-id");
 //                //secure code would check to make sure authUserId matches userId or some similar access control
-//                // ... and in this endpoint, we won't bother with that
-//                UserProfile userProfile = new UserProfile(userId);
-//                return trackProgress(failed().feedback("idor.view.other.profile.failure2").build());
+//                if (authUserId.equals(userId)) {
+//                    UserProfile userProfile = new UserProfile(userId);
+//                    // proceed to return profile
+//                } else {
+//                    return trackProgress(failed().feedback("idor.view.other.profile.noaccess").build());
+//                }
 //            }
 //        }
 //        // else

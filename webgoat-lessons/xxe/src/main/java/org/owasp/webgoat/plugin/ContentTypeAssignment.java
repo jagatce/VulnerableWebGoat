@@ -70,6 +70,7 @@ public class ContentTypeAssignment extends AssignmentEndpoint {
         if (MediaType.APPLICATION_XML_VALUE.equals(contentType)) {
             String error = "";
             try {
+                // Ensure XXE is disabled in the XML parser implementation of comments.parseXml()
                 Comment comment = comments.parseXml(commentStr);
                 comments.addComment(comment, false);
                 if (checkSolution(comment)) {

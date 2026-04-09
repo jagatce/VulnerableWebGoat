@@ -3,7 +3,7 @@
     <div class="page-link-wrapper">
         <% var baseUrl = overview.baseUrl; %>
         <% _.each(overview.pages, function(page,index) { %>
-            <a href="<%=overview.baseUrl%>/<%=index%>"  alt="Page <%=index++ %>">
+            <a href="<%- _.escape(overview.baseUrl) %>/<%- _.escape(index) %>" alt="Page <%- _.escape(index++) %>">
             <% if (page.content === 'assignment') { %>
                 <div class="<%=page.pageClass%> <%=page.solvedClass%> <%=page.curPageClass%>"><%=index++%></div>
             <% } else { %>

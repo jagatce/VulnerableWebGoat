@@ -14,6 +14,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.List;
+import java.util.Arrays;
 
 /**
  * @author nbaars
@@ -43,7 +44,12 @@ public class Servers {
     @ResponseBody
     public List<Server> sort(@RequestParam String column) {
         Connection connection = DatabaseUtilities.getConnection(webSession);
-        PreparedStatement preparedStatement = connection.prepareStatement("select id, hostname, ip, mac, status, description from servers  where status <> 'out of order' order by " + column);
+        // Whitelist allowed columns
+        List<String> allowedColumns = Arrays.asList("id", "hostname", "ip", "mac", "status", "description");
+        if (!allowedColumns.contains(column)) {
+            throw new IllegalArgumentException("Invalid sort column");
+        }
+        PreparedStatement preparedStatement = connection.prepareStatement("select id, hostname, ip, mac, status, description from servers where status <> 'out of order' order by " + column);
         ResultSet rs = preparedStatement.executeQuery();
         List<Server> servers = Lists.newArrayList();
         while (rs.next()) {

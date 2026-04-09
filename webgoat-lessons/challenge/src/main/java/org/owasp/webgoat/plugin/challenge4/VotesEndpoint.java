@@ -63,7 +63,7 @@ public class VotesEndpoint {
             String token = Jwts.builder()
                     .setIssuedAt(new Date(System.currentTimeMillis() + TimeUnit.DAYS.toDays(10)))
                     .setClaims(claims)
-                    .signWith(SignatureAlgorithm.HS512, JWT_PASSWORD)
+                    .signWith(SignatureAlgorithm.HS512, System.getenv("JWT_SECRET"))
                     .compact();
             Cookie cookie = new Cookie("access_token", token);
             response.addCookie(cookie);
@@ -111,7 +111,9 @@ public class VotesEndpoint {
                 Claims claims = (Claims) jwt.getBody();
                 String user = (String) claims.get("user");
                 if (validUsers.contains(user)) {
-                    ofNullable(votes.get(title)).ifPresent(v -> v.incrementNumberOfVotes(totalVotes));
+                    if (votes.containsKey(title)) {
+                        votes.get(title).incrementNumberOfVotes(totalVotes);
+                    }
                     return ResponseEntity.accepted().build();
                 } else {
                     return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();

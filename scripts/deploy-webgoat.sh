@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-docker login -u $DOCKER_USER -p $DOCKER_PASS
+echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
 export REPO=webgoat/webgoat-8.0
 
 cd webgoat-server

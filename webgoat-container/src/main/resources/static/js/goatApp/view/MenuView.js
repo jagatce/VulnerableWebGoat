@@ -65,7 +65,8 @@ define(['jquery',
 						if (this.curLessonLinkId === lessonId) {
 							lessonItem.addClass('selected');
 						}
-						var lessonLink = $('<a>',{href:lessons[j].link,text:lessonName,id:lessonId});
+						var safeHref = GoatUtils.sanitizeUrl(lessons[j].link);
+						var lessonLink = $('<a>',{href:safeHref, text:lessonName, id:lessonId});
 						lessonLink.click(_.bind(this.onLessonClick,this,lessonId));
 						lessonItem.append(lessonLink);
 						//check for lab/stages
@@ -81,7 +82,8 @@ define(['jquery',
 							if (this.curLessonLinkId === stageId) {
 								stageItem.addClass('selected');
 							}
-							var stageLink = $('<a>',{href:stages[k].link,text:stageName,id:stageId});
+							var safeStageHref = GoatUtils.sanitizeUrl(stages[k].link);
+							var stageLink = $('<a>',{href:safeStageHref, text:stageName, id:stageId});
 							stageLink.click(_.bind(this.onLessonClick,this,stageId));
 							stageItem.append(stageLink);
 							categoryLessonList.append(stageItem);

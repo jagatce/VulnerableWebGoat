@@ -74,7 +74,7 @@ public class IDORViewOwnProfileAltUrl extends AssignmentEndpoint{
                 return trackProgress(failed().feedback("idor.view.own.profile.failure2").build());
             }
         } catch (Exception ex) {
-            System.out.println(ex.getMessage());
+            // logger.error(ex.getMessage());
             return failed().feedback("an error occurred with your request").build();
         }
     }

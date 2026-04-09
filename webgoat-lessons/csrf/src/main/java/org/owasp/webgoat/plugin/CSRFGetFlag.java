@@ -30,9 +30,12 @@ public class CSRFGetFlag extends Endpoint {
     @RequestMapping(produces = {"application/json"}, method = RequestMethod.GET)
     @ResponseBody
     public Map<String, Object> invoke(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-
         Map<String,Object> response = new HashMap<>();
-
+        String origin = req.getHeader("origin");
+        if (origin == null || !origin.equals("https://your-app-domain")) {
+            resp.sendError(HttpServletResponse.SC_FORBIDDEN, "CSRF Protection: Invalid origin.");
+            return null;
+        }
         String host = (req.getHeader("host") == null) ? "NULL" : req.getHeader("host");
 //        String origin = (req.getHeader("origin") == null) ? "NULL" : req.getHeader("origin");
 //        Integer serverPort = (req.getServerPort() < 1) ? 0 : req.getServerPort();

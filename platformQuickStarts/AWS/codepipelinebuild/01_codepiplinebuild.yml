@@ -100,7 +100,7 @@ Resources:
                 Branch: !Ref 'qsRepoBranch'
                 Repo: !Ref 'qsCodeRepo'
                 Owner: !Ref 'qsGitHubUser'
-                OAuthToken: !Ref 'qsGitHubAPIToken'
+                OAuthToken: {{resolve:secretsmanager:YOUR_SECRET_ARN:SecretString:oauth_token}}
               OutputArtifacts:
                 - Name: MySource
               RunOrder: '1'
@@ -119,5 +119,3 @@ Resources:
               OutputArtifacts:
                 - Name: MyBuild
               RunOrder: '2'
-
-

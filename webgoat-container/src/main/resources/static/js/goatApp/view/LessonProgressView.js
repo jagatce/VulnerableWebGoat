@@ -17,7 +17,7 @@ define(['jquery',
             },
             render: function () {
                 if (this.model.get("assignmentCompleted")) {
-                    this.$el.html(this.model.get('successMessage'));
+                    this.$el.text(this.model.get('successMessage'));
                 } else {
                     this.$el.html("");
                 }

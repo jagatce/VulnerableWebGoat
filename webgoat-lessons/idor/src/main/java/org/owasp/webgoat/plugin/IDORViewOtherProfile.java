@@ -61,8 +61,11 @@ public class IDORViewOtherProfile extends AssignmentEndpoint{
         if (userSessionData.getValue("idor-authenticated-as").equals("tom")) {
             //going to use session auth to view this one
             String authUserId = (String)userSessionData.getValue("idor-authenticated-user-id");
-            if(userId != null && !userId.equals(authUserId)) {
-                //on the right track
+            if(userId != null) {
+                if (!userId.equals(authUserId)) {
+                    // Access denied: logged in user cannot view another user's profile
+                    return trackProgress(failed().feedback("idor.view.profile.not_authorized").build());
+                }
                 UserProfile requestedProfile = new UserProfile(userId);
                 // secure code would ensure there was a horizontal access control check prior to dishing up the requested profile
                 if (requestedProfile.getUserId().equals("2342388")){

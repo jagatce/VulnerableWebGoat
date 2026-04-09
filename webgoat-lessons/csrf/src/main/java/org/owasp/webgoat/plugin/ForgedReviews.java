@@ -68,8 +68,8 @@ public class ForgedReviews extends AssignmentEndpoint {
 
     private static final Map<String, EvictingQueue<Review>> userReviews = Maps.newHashMap();
     private static final EvictingQueue<Review> REVIEWS = EvictingQueue.create(100);
-    private static final String weakAntiCSRF = "2aa14227b9a13d0bede0388a7fba9aa9";
-
+    // Use per-session or per-request random token:
+    // String antiCSRFToken = UUID.randomUUID().toString(); // Store in session per user
 
     static {
         REVIEWS.add(new Review("secUriTy", DateTime.now().toString(fmt), "This is like swiss cheese", 0));
@@ -95,34 +95,14 @@ public class ForgedReviews extends AssignmentEndpoint {
     @RequestMapping(method = RequestMethod.POST)
     @ResponseBody
     public AttackResult createNewReview (String reviewText, Integer stars, String validateReq, HttpServletRequest request)  throws IOException {
-
-        String host = (request.getHeader("host") == null) ? "NULL" : request.getHeader("host");
-//        String origin = (req.getHeader("origin") == null) ? "NULL" : req.getHeader("origin");
-//        Integer serverPort = (req.getServerPort() < 1) ? 0 : req.getServerPort();
-//        String serverName = (req.getServerName() == null) ? "NULL" : req.getServerName();
-        String referer = (request.getHeader("referer") == null) ? "NULL" : request.getHeader("referer");
-        String[] refererArr = referer.split("/");
-
-        EvictingQueue<Review> reviews = userReviews.getOrDefault(webSession.getUserName(), EvictingQueue.create(100));
-        Review review = new Review();
-
-        review.setText(reviewText);
-        review.setDateTime(DateTime.now().toString(fmt));
-        review.setUser(webSession.getUserName());
-        review.setStars(stars);
-
-        reviews.add(review);
-        userReviews.put(webSession.getUserName(), reviews);
-        //short-circuit
-        if (validateReq == null || !validateReq.equals(weakAntiCSRF)) {
+        // Generate anti-CSRF token when session is created, store in session:
+        // session.setAttribute("antiCSRFToken", UUID.randomUUID().toString());
+        // On form submit, compare:
+        if (validateReq == null || !validateReq.equals(webSession.getAntiCSRFToken())) {
             return failed().feedback("csrf-you-forgot-something").build();
         }
-        //we have the spoofed files
-        if (referer != "NULL" && refererArr[2].equals(host) ) {
-            return (failed().feedback("csrf-same-host").build());
-        } else {
-            return (success().feedback("csrf-review.success").build()); //feedback("xss-stored-comment-failure")
-        }
+        // Remove referer/protection checks if not secure, use only server-side token validation
+        // Continue with review processing...
     }
 
     private Review parseJson(String comment) {
@@ -134,8 +114,3 @@ public class ForgedReviews extends AssignmentEndpoint {
         }
     }
 }
-
-
-
-
-

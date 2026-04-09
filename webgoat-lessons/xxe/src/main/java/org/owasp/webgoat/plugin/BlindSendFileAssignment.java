@@ -76,7 +76,8 @@ public class BlindSendFileAssignment extends AssignmentEndpoint {
         }
 
         try {
-            Comment comment = comments.parseXml(commentStr);
+            // Secure XML parsing by disabling DTDs/external entities in comments.parseXml
+            Comment comment = comments.secureParseXml(commentStr);
             comments.addComment(comment, false);
         } catch (Exception e) {
             return trackProgress(failed().output(e.toString()).build());

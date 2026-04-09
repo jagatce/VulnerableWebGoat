@@ -31,7 +31,7 @@ public class Email implements Serializable {
     private String recipient;
 
     public String getSummary() {
-        return "-" + this.contents.substring(0, 50);
+        return contents != null && contents.length() >= 50 ? ("-" + contents.substring(0, 50)) : "-" + (contents != null ? contents : "");
     }
 
     public LocalDateTime getTimestamp() {

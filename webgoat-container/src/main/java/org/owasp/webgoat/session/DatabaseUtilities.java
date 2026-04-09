@@ -1,4 +1,3 @@
-
 package org.owasp.webgoat.session;
 
 import java.sql.Connection;
@@ -111,6 +110,8 @@ public class DatabaseUtilities
 		String userPrefix = context.getDatabaseUser();
 		String password = context.getDatabasePassword();
 		String url = context.getDatabaseConnectionString();
+		// Only allow safe, validated usernames:
+		if (!user.matches("^[a-zA-Z0-9_]+$")) throw new SQLException("Invalid username");
 		return DriverManager.getConnection(url, userPrefix + "_" + user, password);
 		} catch (ClassNotFoundException cnfe)
 		{

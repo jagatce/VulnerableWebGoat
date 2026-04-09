@@ -67,6 +67,11 @@ public class SimpleXXE extends AssignmentEndpoint {
     public AttackResult createNewComment(@RequestBody String commentStr) throws Exception {
         String error = "";
         try {
+            // Ensure Comments.parseXml disables XXE, e.g.:
+            // DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+            // dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            // dbf.setFeature("http://xml.org/sax/features/external-general-entities", false);
+            // dbf.setExpandEntityReferences(false);
             Comment comment = comments.parseXml(commentStr);
             comments.addComment(comment, false);
             if (checkSolution(comment)) {

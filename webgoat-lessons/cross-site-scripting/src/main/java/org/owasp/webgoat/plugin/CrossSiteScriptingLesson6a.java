@@ -1,4 +1,3 @@
-
 package org.owasp.webgoat.plugin;
 
 import org.owasp.webgoat.assignments.AssignmentEndpoint;
@@ -52,8 +51,8 @@ public class CrossSiteScriptingLesson6a extends AssignmentEndpoint {
     @RequestMapping(method = RequestMethod.POST)
     public @ResponseBody
     AttackResult completed(@RequestParam String DOMTestRoute)  throws IOException {
-
-        if (DOMTestRoute.equals("start.mvc#test/")) {
+        String safeDOMTestRoute = org.apache.commons.text.StringEscapeUtils.escapeHtml4(DOMTestRoute);
+        if (safeDOMTestRoute.equals("start.mvc#test/")) {
             //return trackProgress()
             return trackProgress(success().feedback("xss-reflected-6a-success").build());
         } else {

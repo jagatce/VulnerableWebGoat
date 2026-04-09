@@ -41,7 +41,7 @@ define(['jquery',
 
         /* initial rendering */
         render: function() {
-            this.$el.find('.lesson-content').html(this.model.get('content'));
+            this.$el.find('.lesson-content').text(DOMPurify.sanitize(this.model.get('content')));
             this.$el.find('.attack-feedback').hide();
             this.$el.find('.attack-output').hide();
             this.makeFormsAjax();
@@ -147,13 +147,13 @@ define(['jquery',
         },
 
         renderFeedback: function(feedback) {
-            this.$curFeedback.html(polyglot.t(feedback) || "");
+            this.$curFeedback.html(DOMPurify.sanitize(polyglot.t(feedback) || ""));
             this.$curFeedback.show(400)
 
         },
 
         renderOutput: function(output) {
-            this.$curOutput.html(polyglot.t(output) || "");
+            this.$curOutput.html(DOMPurify.sanitize(polyglot.t(output) || ""));
             this.$curOutput.show(400)
         },
 
@@ -184,7 +184,7 @@ define(['jquery',
 
         /* for testing */
         showTestParam: function (param) {
-            this.$el.find('.lesson-content').html('test:' + param);
+            this.$el.find('.lesson-content').text('test:' + param);
         }
 
     });

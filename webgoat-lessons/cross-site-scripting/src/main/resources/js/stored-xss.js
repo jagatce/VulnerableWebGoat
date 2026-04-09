@@ -36,7 +36,8 @@ $(document).ready(function () {
             for (var i = 0; i < result.length; i++) {
                 var comment = html.replace('USER', result[i].user);
                 comment = comment.replace('DATETIME', result[i].dateTime);
-                comment = comment.replace('COMMENT', result[i].text);
+                // Use a safe encoding library like DOMPurify
+                comment = comment.replace('COMMENT', DOMPurify.sanitize(result[i].text));
                 $("#list").append(comment);
             }
 

@@ -72,7 +72,7 @@ public class IDORLogin extends AssignmentEndpoint {
         if (idorUserInfo.containsKey(username)) {
             if ("tom".equals(username) && idorUserInfo.get("tom").get("password").equals(password)) {
                 userSessionData.setValue("idor-authenticated-as", username);
-                userSessionData.setValue("idor-authenticated-user-id", idorUserInfo.get(username).get("id"));
+                userSessionData.setValue("idor-authenticated-user-id", idorUserInfo.get("tom").get("id"));
                 return trackProgress(success().feedback("idor.login.success").feedbackArgs(username).build());
             } else {
                 return trackProgress(failed().feedback("idor.login.failure").build());

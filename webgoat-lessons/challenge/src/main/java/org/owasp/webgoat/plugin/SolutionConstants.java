@@ -9,12 +9,12 @@ package org.owasp.webgoat.plugin;
 public interface SolutionConstants {
 
     //TODO should be random generated when starting the server
-    String PASSWORD = "!!webgoat_admin_1234!!";
-    String SUPER_COUPON_CODE = "get_it_for_free";
-    String PASSWORD_TOM = "thisisasecretfortomonly";
-    String PASSWORD_LARRY = "larryknows";
-    String JWT_PASSWORD = "victory";
-    String ADMIN_PASSWORD_LINK = "375afe1104f4a487a73823c50a9292a2";
-    String PASSWORD_TOM_9 = "somethingVeryRandomWhichNoOneWillEverTypeInAsPasswordForTom";
+    String PASSWORD = System.getenv("WEBGOAT_ADMIN_PASSWORD");
+    String SUPER_COUPON_CODE = System.getenv("SUPER_COUPON_CODE");
+    String PASSWORD_TOM = System.getenv("PASSWORD_TOM");
+    String PASSWORD_LARRY = System.getenv("PASSWORD_LARRY");
+    String JWT_PASSWORD = System.getenv("JWT_PASSWORD");
+    String ADMIN_PASSWORD_LINK = System.getenv("ADMIN_PASSWORD_LINK");
+    String PASSWORD_TOM_9 = System.getenv("PASSWORD_TOM_9");
     String TOM_EMAIL = "tom@webgoat-cloud.org";
 }

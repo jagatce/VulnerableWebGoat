@@ -37,13 +37,12 @@ public class Assignment8 extends AssignmentEndpoint {
     @GetMapping(value = "/vote/{stars}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public ResponseEntity<?> vote(@PathVariable(value = "stars") int nrOfStars, HttpServletRequest request) {
-        //Simple implementation of VERB Based Authentication
-        String msg = "";
-        if (request.getMethod().equals("GET")) {
+        // Use standard authentication (e.g. Spring Security)
+        if (!userIsAuthenticated()) {
             HashMap<String, Object> json = Maps.newHashMap();
             json.put("error", true);
             json.put("message", "Sorry but you need to login first in order to vote");
-            return ResponseEntity.status(200).body(json);
+            return ResponseEntity.status(401).body(json);
         }
         Integer allVotesForStar = votes.getOrDefault(nrOfStars, 0);
         votes.put(nrOfStars, allVotesForStar + 1);
@@ -65,4 +64,3 @@ public class Assignment8 extends AssignmentEndpoint {
     }
 
 }
-

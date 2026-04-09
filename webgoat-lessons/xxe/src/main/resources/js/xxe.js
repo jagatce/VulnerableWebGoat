@@ -2,7 +2,7 @@ webgoat.customjs.simpleXXE = function () {
     var commentInput = $("#commentInputSimple").val();
     var xml = '<?xml version="1.0"?>' +
         '<comment>' +
-        '  <text>' + commentInput + '</text>' +
+        '  <text>' + $('<div>').text(commentInput).html() + '</text>' +
         '</comment>';
     return xml;
 }
@@ -39,7 +39,7 @@ webgoat.customjs.blindXXE = function() {
     var commentInput = $("#commentInputBlind").val();
     var xml = '<?xml version="1.0"?>' +
         '<comment>' +
-        '  <text>' + commentInput + '</text>' +
+        '  <text>' + $('<div>').text(commentInput).html() + '</text>' +
         '</comment>';
     return xml;
 }

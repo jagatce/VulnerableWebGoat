@@ -1,4 +1,3 @@
-
 package org.owasp.webgoat.session;
 
 import java.sql.Connection;
@@ -200,7 +199,7 @@ public class CreateDB {
         // Create the new table
         try {
             String createTableStatement = "CREATE TABLE user_system_data (" + "userid varchar(5) not null primary key,"
-                    + "user_name varchar(12)," + "password varchar(10)," + "cookie varchar(30)" + ")";
+                    + "user_name varchar(12)," + "password_hash varchar(128)," + "cookie varchar(30)" + ")";
             statement.executeUpdate(createTableStatement);
         } catch (SQLException e) {
             System.out.println("Error creating user admin table " + e.getLocalizedMessage());
@@ -239,7 +238,7 @@ public class CreateDB {
         // Create the new table
         try {
             String createTableStatement = "CREATE TABLE user_data (" + "userid int not null,"
-                    + "first_name varchar(20)," + "last_name varchar(20)," + "cc_number varchar(30),"
+                    + "first_name varchar(20)," + "last_name varchar(20)," + "cc_number_encrypted varchar(128),"
                     + "cc_type varchar(10)," + "cookie varchar(20)," + "login_count int" + ")";
             statement.executeUpdate(createTableStatement);
         } catch (SQLException e) {
@@ -442,8 +441,8 @@ public class CreateDB {
         // Create the new table
         try {
             String createTableStatement = "CREATE TABLE user_data_tan (" + "userid int not null,"
-                    + "first_name varchar(20)," + "last_name varchar(20)," + "cc_number varchar(30),"
-                    + "cc_type varchar(10)," + "cookie varchar(20)," + "login_count int," + "password varchar(20)"
+                    + "first_name varchar(20)," + "last_name varchar(20)," + "cc_number_encrypted varchar(128),"
+                    + "cc_type varchar(10)," + "cookie varchar(20)," + "login_count int," + "password_hash varchar(128)"
                     + ")";
             statement.executeUpdate(createTableStatement);
         } catch (SQLException e) {
@@ -538,9 +537,9 @@ public class CreateDB {
             String createTable = "CREATE TABLE employee ("
                     // + "userid INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,"
                     + "userid INT NOT NULL PRIMARY KEY," + "first_name VARCHAR(20)," + "last_name VARCHAR(20),"
-                    + "ssn VARCHAR(12)," + "password VARCHAR(10)," + "title VARCHAR(20)," + "phone VARCHAR(13),"
+                    + "ssn VARCHAR(12)," + "password_hash VARCHAR(128)," + "title VARCHAR(20)," + "phone VARCHAR(13),"
                     + "address1 VARCHAR(80)," + "address2 VARCHAR(80)," + "manager INT," + "start_date CHAR(8),"
-                    + "salary INT," + "ccn VARCHAR(30)," + "ccn_limit INT," + "email VARCHAR(30)," // reason
+                    + "salary INT," + "ccn_encrypted VARCHAR(128)," + "ccn_limit INT," + "email VARCHAR(30)," // reason
                     // for the recent write-up
                     + "disciplined_date CHAR(8)," // date of write up, NA otherwise
                     + "disciplined_notes VARCHAR(60)," // reason for the recent write-up
@@ -582,7 +581,7 @@ public class CreateDB {
                 + "'Hacked into accounting server. Modified personal pay.', 'Strong work habbit. Questionable ethics.')";
 
         String insertData8 = "INSERT INTO employee VALUES (108, 'Bruce', 'McGuirre', '707-95-9482','bruce',"
-                + "'Engineer','610-282-1103', '8899 FreeBSD Drive<script>alert(document.cookie)</script> ', 'New York, NY', 107, 03012000, 110000, '6981754825854136', 30000, 'bruce@modelsrus.com', 061502, "
+                + "Engineer','610-282-1103', '8899 FreeBSD Drive', 'New York, NY', 107, 03012000, 110000, '6981754825854136', 30000, 'bruce@modelsrus.com', 061502, "
                 + "'Tortuous Boot Camp workout at 5am. Employees felt sick.', 'Enjoys watching others struggle in exercises.')";
 
         String insertData9 = "INSERT INTO employee VALUES (109, 'Sean', 'Livingston', '136-55-1046','sean',"
@@ -934,6 +933,9 @@ public class CreateDB {
                 "'jeff', 6, '934-2002-3485', '783-2409-8234', '2008-02-01 21:40:00', 'Vet', '250'",
                 "'jeff', 7, '934-2002-3485', '634-5879-0345', '2008-02-19 21:41:00', 'Doctor', '800'",
                 "'jeff', 8, '934-2002-3485', '435-4325-3358', '2008-02-20 21:42:00', 'X-rays', '200'",};
+        // This is safe with test data but never use concatenation with user input.
+        // If taken from user input, use PreparedStatement: 
+        // String sql = "INSERT INTO Transactions VALUES (?, ?, ?, ?, ?, ?, ?)";
         try {
             for (int i = 0; i < data.length; i++) {
                 statement.executeUpdate("INSERT INTO Transactions VALUES (" + data[i] + ");");

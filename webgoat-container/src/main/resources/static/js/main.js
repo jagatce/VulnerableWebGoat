@@ -24,7 +24,7 @@ require.config({
 
   map: {
     'libs/jquery-base' : {'jquery':'libs/jquery-2.2.4.min'},
-    'libs/jquery-vuln' : {'jquery':'libs/jquery-2.1.4.min'}
+    'libs/jquery-vuln' : {'jquery':'libs/jquery-3.6.0.min'}
   },
 
   shim: {

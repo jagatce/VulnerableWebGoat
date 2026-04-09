@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 public class UserService implements UserDetailsService {
 
     private final UserRepository userRepository;
+    private final org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
     @Override
     public WebGoatUser loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -28,7 +29,8 @@ public class UserService implements UserDetailsService {
 
 
     public void addUser(String username, String password) {
-        userRepository.save(new WebGoatUser(username, password));
+        String hashedPassword = passwordEncoder.encode(password);
+        userRepository.save(new WebGoatUser(username, hashedPassword));
     }
 
 
