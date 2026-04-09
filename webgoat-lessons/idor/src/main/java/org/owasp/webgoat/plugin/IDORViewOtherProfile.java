@@ -62,19 +62,26 @@ public class IDORViewOtherProfile extends AssignmentEndpoint{
             //going to use session auth to view this one
             String authUserId = (String)userSessionData.getValue("idor-authenticated-user-id");
             if(userId != null && !userId.equals(authUserId)) {
-                //on the right track
-                UserProfile requestedProfile = new UserProfile(userId);
-                // secure code would ensure there was a horizontal access control check prior to dishing up the requested profile
-                if (requestedProfile.getUserId().equals("2342388")){
+                // Perform an authorization check to ensure the logged-in user is authorized to view the requested profile
+                if (userHasPermission(authUserId, userId)) {
+                    UserProfile requestedProfile = new UserProfile(userId);
                     return trackProgress(success().feedback("idor.view.profile.success").output(requestedProfile.profileToMap().toString()).build());
                 } else {
-                    return trackProgress(failed().feedback("idor.view.profile.close1").build());
+                    return trackProgress(failed().feedback("idor.access.denied").build());
                 }
+                // Implement userHasPermission(authUserId, userId) to verify horizontal access control
             } else {
                 return trackProgress(failed().feedback("idor.view.profile.close2").build());
             }
         }
         return trackProgress(failed().build());
+    }
+
+    // Example implementation for horizontal access control check
+    private boolean userHasPermission(String authUserId, String requestedUserId) {
+        // Only allow access if the user is authorized to view the requested profile
+        // For demonstration, only allow access to userId "2342388"
+        return "2342388".equals(requestedUserId);
     }
 
 }

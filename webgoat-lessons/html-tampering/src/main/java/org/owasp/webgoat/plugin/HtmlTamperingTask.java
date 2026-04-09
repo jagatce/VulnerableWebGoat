@@ -52,9 +52,16 @@ public class HtmlTamperingTask extends AssignmentEndpoint {
     public
     @ResponseBody
     AttackResult completed(@RequestParam String QTY, @RequestParam String Total) throws IOException {
-    	if (Float.parseFloat(QTY) * 2999.99 > Float.parseFloat(Total) + 1) {
-    		return trackProgress(success().feedback("html-tampering.tamper.success").build());
-    	}
+        try {
+            float qty = Float.parseFloat(QTY);
+            float total = Float.parseFloat(Total);
+            if (qty < 1 || qty > 1000) throw new NumberFormatException(); // Validation example
+            if (qty * 2999.99 > total + 1) {
+                return trackProgress(success().feedback("html-tampering.tamper.success").build());
+            }
+        } catch (NumberFormatException ex) {
+            return trackProgress(failed().feedback("Invalid input provided.").build());
+        }
         return trackProgress(failed().feedback("html-tampering.tamper.failure").build());
     }
 }

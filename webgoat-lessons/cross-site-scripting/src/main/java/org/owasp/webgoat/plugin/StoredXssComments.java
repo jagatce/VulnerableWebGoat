@@ -84,7 +84,11 @@ public class StoredXssComments extends AssignmentEndpoint {
             allComments.addAll(newComments);
         }
 
-        allComments.addAll(comments);
+        // Sanitize comments before adding to allComments
+        for (Comment c : comments) {
+            c.setText(Encode.forHtml(c.getText()));
+            allComments.add(c);
+        }
 
         return allComments;
     }
@@ -118,8 +122,3 @@ public class StoredXssComments extends AssignmentEndpoint {
         }
     }
 }
-
-
-
-
-

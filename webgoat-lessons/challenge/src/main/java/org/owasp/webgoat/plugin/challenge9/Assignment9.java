@@ -64,7 +64,7 @@ public class Assignment9 extends AssignmentEndpoint {
     public AttackResult sendPasswordResetLink(@RequestParam String email, HttpServletRequest request, @CookieValue("JSESSIONID") String cookie) {
         String resetLink = UUID.randomUUID().toString();
         resetLinks.add(resetLink);
-        String host = request.getHeader("host");
+        String host = request.getServerName(); // Consider whitelisting or validation
         if (StringUtils.hasText(email)) {
             if (email.equals(TOM_EMAIL) && host.contains("8081")) { //User indeed changed the host header.
                 userToTomResetLink.put(getWebSession().getUserName(), resetLink);
@@ -158,4 +158,3 @@ public class Assignment9 extends AssignmentEndpoint {
     }
 
 }
-

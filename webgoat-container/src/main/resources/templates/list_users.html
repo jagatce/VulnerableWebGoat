@@ -128,9 +128,9 @@
                 <div sec:authorize="hasAuthority('WEBGOAT_ADMIN')">
                     <h3>WebGoat Users</h3>
                     <div th:each="user : ${allUsers}">
-                        <span th:text="${user.username}" />
-                        <ul>Hash: <span th:text="${user.userHash}" /></ul>
-                        <ul>Admin: <span th:text="${user.admin}" /></ul>
+                        <span th:text="${#strings.htmlEscape(user.username)}"></span> <!-- Ensure escaping -->
+                        <ul>Hash: <span th:text="${#strings.htmlEscape(user.userHash)}"></span></ul> <!-- Ensure escaping -->
+                        <ul>Admin: <span th:text="${#strings.htmlEscape(user.admin)}"></span></ul> <!-- Ensure escaping -->
                     </div>
                 </div>
 

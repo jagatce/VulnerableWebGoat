@@ -147,13 +147,13 @@ define(['jquery',
         },
 
         renderFeedback: function(feedback) {
-            this.$curFeedback.html(polyglot.t(feedback) || "");
+            this.$curFeedback.text(polyglot.t(feedback) || "");
             this.$curFeedback.show(400)
 
         },
 
         renderOutput: function(output) {
-            this.$curOutput.html(polyglot.t(output) || "");
+            this.$curOutput.text(polyglot.t(output) || "");
             this.$curOutput.show(400)
         },
 

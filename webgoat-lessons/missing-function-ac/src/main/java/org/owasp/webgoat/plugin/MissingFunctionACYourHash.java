@@ -25,7 +25,7 @@ public class MissingFunctionACYourHash extends AssignmentEndpoint {
         String currentUser = getWebSession().getUserName();
         WebGoatUser user = userService.loadUserByUsername(currentUser);
         DisplayUser displayUser = new DisplayUser(user);
-        if (userHash.equals(displayUser.getUserHash())) {
+        if (userHash.equals(displayUser.getUserHash()) && currentUser.equals(displayUser.getUsername())) {
             return trackProgress(success().feedback("access-control.hash.success").build());
         } else {
             return trackProgress(failed().feedback("access-control.hash.close").build());

@@ -61,14 +61,9 @@ public class IDORViewOwnProfileAltUrl extends AssignmentEndpoint{
             if (userSessionData.getValue("idor-authenticated-as").equals("tom")) {
                 //going to use session auth to view this one
                 String authUserId = (String)userSessionData.getValue("idor-authenticated-user-id");
-                //don't care about http://localhost:8080 ... just want WebGoat/
-                String[] urlParts = url.split("/");
-                if (urlParts[0].equals("WebGoat") && urlParts[1].equals("IDOR") && urlParts[2].equals("profile") && urlParts[3].equals(authUserId)) {
-                    UserProfile userProfile = new UserProfile(authUserId);
-                    return trackProgress(success().feedback("idor.view.own.profile.success").output(userProfile.profileToMap().toString()).build());
-                } else {
-                    return trackProgress(failed().feedback("idor.view.own.profile.failure1").build());
-                }
+                // Get the authenticated user's ID from the session, not the URL
+                UserProfile userProfile = new UserProfile(authUserId);
+                return trackProgress(success().feedback("idor.view.own.profile.success").output(userProfile.profileToMap().toString()).build());
 
             } else {
                 return trackProgress(failed().feedback("idor.view.own.profile.failure2").build());

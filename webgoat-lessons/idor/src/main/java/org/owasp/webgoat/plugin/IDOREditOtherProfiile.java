@@ -50,9 +50,9 @@ public class IDOREditOtherProfiile extends AssignmentEndpoint {
     AttackResult completed(@PathVariable("userId") String userId, @RequestBody UserProfile userSubmittedProfile) {
 
         String authUserId = (String)userSessionData.getValue("idor-authenticated-user-id");
-        // this is where it starts ... accepting the user submitted ID and assuming it will be the same as the logged in userId and not checking for proper authorization
-        // Certain roles can sometimes edit others' profiles, but we shouldn't just assume that and let everyone, right?
-        // Except that this is a vulnerable app ... so we will
+        if (!authUserId.equals(userId)) {
+            return failed().feedback("You are not authorized to edit this profile").build();
+        }
         UserProfile currentUserProfile = new UserProfile(userId);
         if (userSubmittedProfile.getUserId() != null && !userSubmittedProfile.getUserId().equals(authUserId)) {
             // let's get this started ...

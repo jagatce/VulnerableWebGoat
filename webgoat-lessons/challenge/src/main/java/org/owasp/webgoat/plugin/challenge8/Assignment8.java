@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
@@ -34,17 +35,8 @@ public class Assignment8 extends AssignmentEndpoint {
         votes.put(5, 300);
     }
 
-    @GetMapping(value = "/vote/{stars}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @ResponseBody
-    public ResponseEntity<?> vote(@PathVariable(value = "stars") int nrOfStars, HttpServletRequest request) {
-        //Simple implementation of VERB Based Authentication
-        String msg = "";
-        if (request.getMethod().equals("GET")) {
-            HashMap<String, Object> json = Maps.newHashMap();
-            json.put("error", true);
-            json.put("message", "Sorry but you need to login first in order to vote");
-            return ResponseEntity.status(200).body(json);
-        }
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<?> vote(@PathVariable(value = "stars") int nrOfStars) {
         Integer allVotesForStar = votes.getOrDefault(nrOfStars, 0);
         votes.put(nrOfStars, allVotesForStar + 1);
         return ResponseEntity.ok().header("X-Flag", "Thanks for voting, your flag is: " + Flag.FLAGS.get(8)).build();
@@ -65,4 +57,3 @@ public class Assignment8 extends AssignmentEndpoint {
     }
 
 }
-

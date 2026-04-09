@@ -119,6 +119,10 @@ public class MvcConfiguration extends WebMvcConfigurerAdapter {
      */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // Ensure pluginTargetDirectory is not set based on untrusted input
+        if (!isSafeDirectory(pluginTargetDirectory)) {
+            throw new IllegalArgumentException("Unsafe directory");
+        }
         registry.addResourceHandler("/plugin_lessons/**").addResourceLocations("file:///" + pluginTargetDirectory.toString() + "/");
         registry.addResourceHandler("/images/**").addResourceLocations("classpath:/images/");
         registry.addResourceHandler("/lesson_js/**").addResourceLocations("classpath:/js/");
@@ -155,6 +159,19 @@ public class MvcConfiguration extends WebMvcConfigurerAdapter {
     @Bean
     public LabelDebugger labelDebugger() {
         return new LabelDebugger();
+    }
+
+    // Helper method to validate pluginTargetDirectory
+    private boolean isSafeDirectory(File directory) {
+        // Only allow a specific known safe directory (e.g., inside /tmp/webgoat-plugins or similar)
+        // Adjust the path as appropriate for your deployment
+        try {
+            String canonicalPath = directory.getCanonicalPath();
+            String allowedBase = new File(System.getProperty("java.io.tmpdir"), "webgoat-plugins").getCanonicalPath();
+            return canonicalPath.startsWith(allowedBase);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
 }

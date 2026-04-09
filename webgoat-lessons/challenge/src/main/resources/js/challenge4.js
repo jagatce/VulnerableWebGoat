@@ -50,8 +50,8 @@ function getVotings() {
                 voteTemplate = voteTemplate.replace('ACTIVE', '');
                 voteTemplate = voteTemplate.replace('BUTTON', 'btn-primary');
             }
-            voteTemplate = voteTemplate.replace(/TITLE/g, result[i].title);
-            voteTemplate = voteTemplate.replace('INFORMATION', result[i].information || '');
+            voteTemplate = voteTemplate.replace(/TITLE/g, $('<div>').text(result[i].title).html());
+            voteTemplate = voteTemplate.replace('INFORMATION', $('<div>').text(result[i].information || '').html());
             voteTemplate = voteTemplate.replace('NO_VOTES', result[i].numberOfVotes || '');
             voteTemplate = voteTemplate.replace('AVERAGE', result[i].average || '');
 
@@ -80,5 +80,3 @@ function vote(title) {
         )
     }
 }
-
-

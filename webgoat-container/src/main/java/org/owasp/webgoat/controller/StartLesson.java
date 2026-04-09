@@ -77,12 +77,18 @@ public class StartLesson {
         ModelAndView model = new ModelAndView();
         SecurityContext context = SecurityContextHolder.getContext(); //TODO this should work with the security roles of Spring
         //GrantedAuthority authority = context.getAuthentication().getAuthorities().iterator().next();
-        String path = request.getRequestURL().toString(); // we now got /a/b/c/AccessControlMatrix.lesson
+        String path = request.getRequestURL().toString();
         String lessonName = path.substring(path.lastIndexOf('/') + 1, path.indexOf(".lesson"));
+        if (!lessonName.matches("[A-Za-z0-9_]+")) {
+            throw new IllegalArgumentException("Invalid lesson name");
+        }
         List<AbstractLesson> lessons = course.getLessons();
         Optional<AbstractLesson> lesson = lessons.stream()
                 .filter(l -> l.getId().equals(lessonName))
                 .findFirst();
+        if (!lesson.isPresent()) {
+            throw new NotFoundException("Lesson not found");
+        }
         ws.setCurrentLesson(lesson.get());
         model.setViewName("lesson_content");
         model.addObject("lesson", lesson.get());

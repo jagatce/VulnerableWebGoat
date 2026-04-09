@@ -55,37 +55,37 @@
                     <strong>Field 1:</strong> exactly three lowercase characters(^[a-z]{3}$)
                 </div>
                 <div>
-                  <textarea cols="25" name="field1" rows="1">abc</textarea>
+                  <textarea cols="25" name="field1" rows="1" pattern="^[a-z]{3}$" required>abc</textarea>
                 </div>
                 <p></p>
                 <div><strong>Field 2:</strong> exactly three digits(^[0-9]{3}$)</div>
                 <div>
-                  <textarea cols="25" name="field2" rows="1">123</textarea>
+                  <textarea cols="25" name="field2" rows="1" pattern="^[0-9]{3}$" required>123</textarea>
                 </div>
                 <p></p>
                 <div><strong>Field 3:</strong> letters, numbers, and space only(^[a-zA-Z0-9 ]*$)</div>
                 <div>
-                  <textarea cols="25" name="field3" rows="1">abc 123 ABC</textarea>
+                  <textarea cols="25" name="field3" rows="1" pattern="^[a-zA-Z0-9 ]*$" required>abc 123 ABC</textarea>
                 </div>
                 <p></p>
                 <div><strong>Field 4:</strong> enumeration of numbers (^(one|two|three|four|five|six|seven|eight|nine)$)</div>
                 <div>
-                  <textarea cols="25" name="field4" rows="1">seven</textarea>
+                  <textarea cols="25" name="field4" rows="1" pattern="^(one|two|three|four|five|six|seven|eight|nine)$" required>seven</textarea>
                 </div>
                 <p></p>
                 <div><strong>Field 5:</strong> simple zip code (^\d{5}$)</div>
                 <div>
-                  <textarea cols="25" name="field5" rows="1">01101</textarea>
+                  <textarea cols="25" name="field5" rows="1" pattern="^\d{5}$" required>01101</textarea>
                 </div>
                 <p></p>
                 <div><strong>Field 6:</strong> zip with optional dash four (^\d{5}(-\d{4})?$)</div>
                 <div>
-                  <textarea cols="25" name="field6" rows="1">90210-1111</textarea>
+                  <textarea cols="25" name="field6" rows="1" pattern="^\d{5}(-\d{4})?$" required>90210-1111</textarea>
                 </div>
                 <p></p>
                 <div><strong>Field 7:</strong> US phone number with or without dashes (^[2-9]\d{2}-?\d{3}-?\d{4}$)</div>
                 <div>
-                  <textarea cols="25" name="field7" rows="1">301-604-4882</textarea>
+                  <textarea cols="25" name="field7" rows="1" pattern="^[2-9]\d{2}-?\d{3}-?\d{4}$" required>301-604-4882</textarea>
                 </div>
                 <input type="hidden" value="" name="error" />
                 <p><button type="submit" class="btn btn-primary">Submit</button></p>

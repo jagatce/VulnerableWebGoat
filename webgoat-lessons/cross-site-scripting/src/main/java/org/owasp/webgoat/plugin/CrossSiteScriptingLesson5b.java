@@ -55,6 +55,9 @@ public class CrossSiteScriptingLesson5b extends AssignmentEndpoint {
     @RequestMapping(method = RequestMethod.POST)
     public @ResponseBody
     AttackResult completed(@RequestParam String isReflectedXSS)  throws IOException {
+        // sanitize input to avoid XSS if ever reflected in response
+        isReflectedXSS = org.owasp.encoder.Encode.forHtml(isReflectedXSS);
+
     // init
     System.out.println(userSessionData.getValue("xss-reflected5a-complete"));
 

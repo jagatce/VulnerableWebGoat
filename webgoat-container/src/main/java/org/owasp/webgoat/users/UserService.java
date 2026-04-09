@@ -17,6 +17,7 @@ public class UserService implements UserDetailsService {
 
     private final UserRepository userRepository;
     private final UserTrackerRepository userTrackerRepository;
+    private final org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
     @Override
     public WebGoatUser loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -30,12 +31,12 @@ public class UserService implements UserDetailsService {
     }
 
     public void addUser(String username, String password) {
-        userRepository.save(new WebGoatUser(username, password));
+        userRepository.save(new WebGoatUser(username, passwordEncoder.encode(password)));
         userTrackerRepository.save(new UserTracker(username));
     }
 
     public void addUser(String username, String password, String role) {
-        userRepository.save(new WebGoatUser(username,password,role));
+        userRepository.save(new WebGoatUser(username, passwordEncoder.encode(password), role));
         userTrackerRepository.save(new UserTracker(username));
     }
 

@@ -19,6 +19,7 @@ import java.sql.*;
 
 import static org.owasp.webgoat.plugin.SolutionConstants.PASSWORD_TOM;
 import static org.springframework.web.bind.annotation.RequestMethod.POST;
+import org.mindrot.jbcrypt.BCrypt;
 
 /**
  * @author nbaars
@@ -47,9 +48,9 @@ public class Assignment6 extends AssignmentEndpoint {
             Connection connection = DatabaseUtilities.getConnection(webSession);
             checkDatabase(connection);
 
-            String checkUserQuery = "select userid from " + USERS_TABLE_NAME + " where userid = '" + username_reg + "'";
-            Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery(checkUserQuery);
+            PreparedStatement pst = connection.prepareStatement("select userid from " + USERS_TABLE_NAME + " where userid = ?");
+            pst.setString(1, username_reg);
+            ResultSet resultSet = pst.executeQuery();
 
             if (resultSet.next()) {
                 attackResult = failed().feedback("user.exists").feedbackArgs(username_reg).build();
@@ -57,7 +58,7 @@ public class Assignment6 extends AssignmentEndpoint {
                 PreparedStatement preparedStatement = connection.prepareStatement("INSERT INTO " + USERS_TABLE_NAME + " VALUES (?, ?, ?)");
                 preparedStatement.setString(1, username_reg);
                 preparedStatement.setString(2, email_reg);
-                preparedStatement.setString(3, password_reg);
+                preparedStatement.setString(3, BCrypt.hashpw(password_reg, BCrypt.gensalt()));
                 preparedStatement.execute();
                 attackResult = success().feedback("user.created").feedbackArgs(username_reg).build();
             }
@@ -134,4 +135,3 @@ public class Assignment6 extends AssignmentEndpoint {
     }
 
 }
-

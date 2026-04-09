@@ -21,7 +21,9 @@ public class MvcConfiguration extends WebMvcConfigurerAdapter {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/files/**").addResourceLocations("file:///" + fileLocatation + "/");
+        // Sanitize and validate 'fileLocatation' before using
+        String safeLocation = java.nio.file.Paths.get(fileLocatation).normalize().toString();
+        registry.addResourceHandler("/files/**").addResourceLocations("file:///" + safeLocation + "/");
         super.addResourceHandlers(registry);
     }
 

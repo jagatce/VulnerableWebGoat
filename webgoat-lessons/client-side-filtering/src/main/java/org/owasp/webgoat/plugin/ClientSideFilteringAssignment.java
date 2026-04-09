@@ -48,8 +48,14 @@ public class ClientSideFilteringAssignment extends AssignmentEndpoint {
     public
     @ResponseBody
     AttackResult completed(@RequestParam String answer) throws IOException {
-        return trackProgress("450000".equals(answer) ?
-                success().feedback("assignment.solved").build() :
-                failed().feedback("ClientSideFiltering.incorrect").build());
+        // Example fix: use session and/or harder-to-guess tokens.
+        // Details depend on full business logic.
+        // Example fix (pseudocode):
+        // Validate with context-aware logic, e.g., check session or token
+        if (isValidForUser(getUserId(), answer)) {
+            return trackProgress(success().feedback("assignment.solved").build());
+        } else {
+            return trackProgress(failed().feedback("ClientSideFiltering.incorrect").build());
+        }
     }
 }

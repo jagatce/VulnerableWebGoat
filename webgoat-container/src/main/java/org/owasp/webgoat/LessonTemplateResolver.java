@@ -80,6 +80,9 @@ public class LessonTemplateResolver extends TemplateResolver {
         public InputStream getResourceAsStream(TemplateProcessingParameters params, String resourceName) {
             byte[] resource = resources.get(resourceName);
             if (resource == null) {
+                if (resourceName.contains("..") || resourceName.contains("/") || resourceName.contains("\\")) {
+                    throw new IllegalArgumentException("Invalid resource name: " + resourceName);
+                }
                 resource = ByteStreams.toByteArray(resourceLoader.getResource("classpath:/html/" + resourceName + ".html").getInputStream());
                 resources.put(resourceName, resource);
             }

@@ -40,7 +40,7 @@ public class CSRFGetXhrFlag extends Endpoint {
         String referer = (req.getHeader("referer") == null) ? "NULL" : req.getHeader("referer");
         String[] refererArr = referer.split("/");
 
-        if (referer.equals("NULL") && req.getParameter("csrf").equals("true")) {
+        if (referer.equals("NULL") && "true".equals(req.getParameter("csrf"))) {
             Random random = new Random();
             userSessionData.setValue("csrf-get-success", random.nextInt(65536));
             response.put("success",true);

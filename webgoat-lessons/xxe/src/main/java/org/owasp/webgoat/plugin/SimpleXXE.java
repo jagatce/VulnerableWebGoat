@@ -67,7 +67,10 @@ public class SimpleXXE extends AssignmentEndpoint {
     public AttackResult createNewComment(@RequestBody String commentStr) throws Exception {
         String error = "";
         try {
-            Comment comment = comments.parseXml(commentStr);
+            // Securely parse XML to prevent XXE
+            // e.g., DocumentBuilderFactory setFactory = DocumentBuilderFactory.newInstance();
+            // setFactory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            Comment comment = comments.parseXmlSecure(commentStr);
             comments.addComment(comment, false);
             if (checkSolution(comment)) {
                 return trackProgress(success().build());

@@ -36,6 +36,13 @@ public class MissingFunctionACHiddenMenus extends AssignmentEndpoint {
     @PostMapping(produces = {"application/json"})
     public @ResponseBody
     AttackResult completed(String hiddenMenu1, String hiddenMenu2, HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        // FIX: Enforce authentication/authorization check
+        if (!userSessionData.isAuthenticated() || !userSessionData.isAuthorized("HIDDEN_MENU_ACCESS")) {
+            return trackProgress(failed()
+                .feedback("access-control.hidden-menus.unauthorized")
+                .output("")
+                .build());
+        }
 
         //overly simple example for success. See other existing lesssons for ways to detect 'success' or 'failure'
         if (hiddenMenu1.equals("Users") && hiddenMenu2.equals("Config")) {

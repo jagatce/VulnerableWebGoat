@@ -4,7 +4,12 @@ set -e
 echo "Setting locale..."
 sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
 
-sudo kill -9 $(lsof -t /var/lib/dpkg/lock) || true
+if sudo lsof -t /var/lib/dpkg/lock > /tmp/pids; then
+  while read pid; do
+    sudo kill -9 "$pid"
+  done < /tmp/pids
+  rm /tmp/pids
+fi || true
 sudo apt-get update
 sudo apt-get install -y git
 
@@ -22,7 +27,8 @@ sudo apt-get install -y google-chrome-stable
 echo "Provisioning Java 8..."
 mkdir -p /home/vagrant/java
 cd /home/vagrant/java
-test -f /tmp/jdk-8-linux-x64.tar.gz || curl -q -L --cookie "oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u144-b01/090f390dda5b47b9b721c7dfaa008135/jdk-8u144-linux-x64.tar.gz -o /tmp/jdk-8-linux-x64.tar.gz
+# Replace SHA256_EXPECTED_HASH with the actual value from vendor
+test -f /tmp/jdk-8-linux-x64.tar.gz || (curl -q -L --cookie "oraclelicense=accept-securebackup-cookie" https://download.oracle.com/otn-pub/java/jdk/8u144-b01/090f390dda5b47b9b721c7dfaa008135/jdk-8u144-linux-x64.tar.gz -o /tmp/jdk-8-linux-x64.tar.gz && echo "SHA256_EXPECTED_HASH  /tmp/jdk-8-linux-x64.tar.gz" | sha256sum -c -)
 
 sudo mkdir -p /usr/lib/jvm
 sudo tar zxf /tmp/jdk-8-linux-x64.tar.gz -C /usr/lib/jvm
@@ -48,15 +54,16 @@ cd /home/vagrant
 mkdir tools
 cd tools
 wget https://github.com/zaproxy/zaproxy/releases/download/2.5.0/ZAP_2.5.0_Linux.tar.gz
+# echo "SHA256_EXPECTED_HASH  ZAP_2.5.0_Linux.tar.gz" | sha256sum -c -
 tar xvfx ZAP_2.5.0_Linux.tar.gz
 rm -rf ZAP_2.5.0_Linux.tar.gz
 
 ## IntelliJ
 cd /home/vagrant/tools
 wget https://download.jetbrains.com/idea/ideaIC-2016.1.4.tar.gz
+# echo "SHA256_EXPECTED_HASH  ideaIC-2016.1.4.tar.gz" | sha256sum -c -
 tar xvfz ideaIC-2016.1.4.tar.gz
 rm -rf ideaIC-2016.1.4.tar.gz
 
 ## Eclipse
 sudo apt-get -y install eclipse
-

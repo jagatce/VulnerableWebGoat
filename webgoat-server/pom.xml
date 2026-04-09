@@ -26,7 +26,7 @@
                     <plugin>
                         <groupId>com.spotify</groupId>
                         <artifactId>docker-maven-plugin</artifactId>
-                        <version>0.4.10</version>
+                        <version>1.0.0</version>
                         <configuration>
                             <imageName>webgoat/webgoat-8.0</imageName>
                             <dockerDirectory>src/main/docker_rpi3</dockerDirectory>
@@ -59,7 +59,7 @@
                     <plugin>
                         <groupId>com.spotify</groupId>
                         <artifactId>docker-maven-plugin</artifactId>
-                        <version>0.4.10</version>
+                        <version>1.0.0</version>
                         <configuration>
                             <imageName>webgoat/webgoat-8.0</imageName>
                             <dockerDirectory>${project.basedir}</dockerDirectory>
@@ -86,7 +86,7 @@
         <dependency>
             <groupId>com.spotify</groupId>
             <artifactId>docker-maven-plugin</artifactId>
-            <version>0.4.10</version>
+            <version>1.0.0</version>
             <scope>test</scope>
             <optional>true</optional>
         </dependency>

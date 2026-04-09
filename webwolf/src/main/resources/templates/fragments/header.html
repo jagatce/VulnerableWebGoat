@@ -35,7 +35,7 @@
                 <li><a href="#">
                         <span sec:authorize="isAuthenticated()">
                         <span class="glyphicon glyphicon-user"></span>
-                            <span th:text="${#authentication.name}"></span></span></a>
+                            <span th:text="${#authentication.name}">[username]</span></span></a><!-- Ensure output is HTML-escaped -->
                 </li>
                 <li><a th:href="@{/logout}">
                         <span sec:authorize="isAuthenticated()">

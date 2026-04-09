@@ -7,7 +7,7 @@ function($,_,Backbone) {
 		
 		render:function(title) {
 			var lessonTitleEl = $('<h1>',{id:'lesson-title',text:polyglot.t(title)});
-			this.$el.html(lessonTitleEl);
+			this.$el.empty().append(lessonTitleEl);
 		}
 	});
 });

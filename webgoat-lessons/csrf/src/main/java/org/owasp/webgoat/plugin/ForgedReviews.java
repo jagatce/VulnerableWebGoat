@@ -54,6 +54,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Map;
+import java.util.UUID;
 
 import static org.springframework.http.MediaType.ALL_VALUE;
 import static org.springframework.web.bind.annotation.RequestMethod.GET;
@@ -68,7 +69,12 @@ public class ForgedReviews extends AssignmentEndpoint {
 
     private static final Map<String, EvictingQueue<Review>> userReviews = Maps.newHashMap();
     private static final EvictingQueue<Review> REVIEWS = EvictingQueue.create(100);
-    private static final String weakAntiCSRF = "2aa14227b9a13d0bede0388a7fba9aa9";
+    // In your session initialization code:
+    // session.setAttribute("CSRF_TOKEN", UUID.randomUUID().toString());
+    // When verifying CSRF:
+    // String validateReq = request.getParameter("validateReq");
+    // String sessionToken = (String) session.getAttribute("CSRF_TOKEN");
+    // if (validateReq == null || !validateReq.equals(sessionToken)) { ... }
 
 
     static {
@@ -106,7 +112,7 @@ public class ForgedReviews extends AssignmentEndpoint {
         EvictingQueue<Review> reviews = userReviews.getOrDefault(webSession.getUserName(), EvictingQueue.create(100));
         Review review = new Review();
 
-        review.setText(reviewText);
+        review.setText(org.apache.commons.text.StringEscapeUtils.escapeHtml4(reviewText));
         review.setDateTime(DateTime.now().toString(fmt));
         review.setUser(webSession.getUserName());
         review.setStars(stars);
@@ -114,7 +120,8 @@ public class ForgedReviews extends AssignmentEndpoint {
         reviews.add(review);
         userReviews.put(webSession.getUserName(), reviews);
         //short-circuit
-        if (validateReq == null || !validateReq.equals(weakAntiCSRF)) {
+        String sessionToken = (String) request.getSession().getAttribute("CSRF_TOKEN");
+        if (validateReq == null || !validateReq.equals(sessionToken)) {
             return failed().feedback("csrf-you-forgot-something").build();
         }
         //we have the spoofed files
@@ -134,8 +141,3 @@ public class ForgedReviews extends AssignmentEndpoint {
         }
     }
 }
-
-
-
-
-

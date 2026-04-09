@@ -34,13 +34,19 @@ $(document).ready(function () {
         $("#list").empty();
         $.get('csrf/review', function (result, status) {
             for (var i = 0; i < result.length; i++) {
-                var comment = html.replace('USER', result[i].user);
-                comment = comment.replace('DATETIME', result[i].dateTime);
-                comment = comment.replace('COMMENT', result[i].text);
-                comment = comment.replace('STARS', result[i].stars)
+                var comment = html.replace('USER', escapeHtml(result[i].user));
+                comment = comment.replace('DATETIME', escapeHtml(result[i].dateTime));
+                comment = comment.replace('COMMENT', escapeHtml(result[i].text));
+                comment = comment.replace('STARS', escapeHtml(result[i].stars));
                 $("#list").append(comment);
             }
 
+        });
+    }
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>'"]/g, function(char) {
+            return {'&':'&amp;','<':'&lt;','>':'&gt;','\'':'&#39;','"':'&quot;'}[char];
         });
     }
 })
