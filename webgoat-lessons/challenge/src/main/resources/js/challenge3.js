@@ -34,9 +34,11 @@ $(document).ready(function () {
         $("#list").empty();
         $.get("challenge/3", function (result, status) {
             for (var i = 0; i < result.length; i++) {
-                var comment = html.replace('USER', result[i].user);
+                var userSafe = $('<div>').text(result[i].user).html();
+                var commentSafe = $('<div>').text(result[i].text).html();
+                var comment = html.replace('USER', userSafe);
                 comment = comment.replace('DATETIME', result[i].dateTime);
-                comment = comment.replace('COMMENT', result[i].text);
+                comment = comment.replace('COMMENT', commentSafe);
                 $("#list").append(comment);
             }
 

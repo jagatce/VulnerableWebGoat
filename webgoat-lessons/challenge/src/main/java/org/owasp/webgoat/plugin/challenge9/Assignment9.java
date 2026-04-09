@@ -65,6 +65,9 @@ public class Assignment9 extends AssignmentEndpoint {
         String resetLink = UUID.randomUUID().toString();
         resetLinks.add(resetLink);
         String host = request.getHeader("host");
+        if (!host.matches("^(localhost|expected-domain.com)(:[0-9]+)?$")) {
+          return failed().feedback("invalid_host").build();
+        }
         if (StringUtils.hasText(email)) {
             if (email.equals(TOM_EMAIL) && host.contains("8081")) { //User indeed changed the host header.
                 userToTomResetLink.put(getWebSession().getUserName(), resetLink);
@@ -158,4 +161,3 @@ public class Assignment9 extends AssignmentEndpoint {
     }
 
 }
-

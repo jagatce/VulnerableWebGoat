@@ -47,18 +47,19 @@ public class Assignment6 extends AssignmentEndpoint {
             Connection connection = DatabaseUtilities.getConnection(webSession);
             checkDatabase(connection);
 
-            String checkUserQuery = "select userid from " + USERS_TABLE_NAME + " where userid = '" + username_reg + "'";
-            Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery(checkUserQuery);
+            PreparedStatement preparedStatement = connection.prepareStatement("select userid from " + USERS_TABLE_NAME + " where userid = ?");
+            preparedStatement.setString(1, username_reg);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
 
             if (resultSet.next()) {
                 attackResult = failed().feedback("user.exists").feedbackArgs(username_reg).build();
             } else {
-                PreparedStatement preparedStatement = connection.prepareStatement("INSERT INTO " + USERS_TABLE_NAME + " VALUES (?, ?, ?)");
-                preparedStatement.setString(1, username_reg);
-                preparedStatement.setString(2, email_reg);
-                preparedStatement.setString(3, password_reg);
-                preparedStatement.execute();
+                PreparedStatement preparedStatement2 = connection.prepareStatement("INSERT INTO " + USERS_TABLE_NAME + " VALUES (?, ?, ?)");
+                preparedStatement2.setString(1, username_reg);
+                preparedStatement2.setString(2, email_reg);
+                preparedStatement2.setString(3, password_reg);
+                preparedStatement2.execute();
                 attackResult = success().feedback("user.created").feedbackArgs(username_reg).build();
             }
         }
@@ -116,7 +117,7 @@ public class Assignment6 extends AssignmentEndpoint {
             String createTableStatement = "CREATE TABLE " + USERS_TABLE_NAME
                     + " (" + "userid varchar(250),"
                     + "email varchar(30),"
-                    + "password varchar(30)"
+                    + "password_hash varchar(100)" // store hash instead
                     + ")";
             statement.executeUpdate(createTableStatement);
 
@@ -134,4 +135,3 @@ public class Assignment6 extends AssignmentEndpoint {
     }
 
 }
-

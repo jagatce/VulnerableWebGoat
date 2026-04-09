@@ -42,7 +42,12 @@ function getVotings() {
     $("#votesList").empty();
     $.get("votings/", function (result, status) {
         for (var i = 0; i < result.length; i++) {
-            var voteTemplate = html.replace('IMAGE_SMALL', result[i].imageSmall);
+            var image = $('<div>').text(result[i].imageSmall).html();
+            var title = $('<div>').text(result[i].title).html();
+            var info = $('<div>').text(result[i].information || '').html();
+            var votes = $('<div>').text(result[i].numberOfVotes || '').html();
+            var avg = $('<div>').text(result[i].average || '').html();
+            var voteTemplate = html.replace('IMAGE_SMALL', image);
             if (i === 0) {
                 voteTemplate = voteTemplate.replace('ACTIVE', 'active');
                 voteTemplate = voteTemplate.replace('BUTTON', 'btn-default');
@@ -50,10 +55,10 @@ function getVotings() {
                 voteTemplate = voteTemplate.replace('ACTIVE', '');
                 voteTemplate = voteTemplate.replace('BUTTON', 'btn-primary');
             }
-            voteTemplate = voteTemplate.replace(/TITLE/g, result[i].title);
-            voteTemplate = voteTemplate.replace('INFORMATION', result[i].information || '');
-            voteTemplate = voteTemplate.replace('NO_VOTES', result[i].numberOfVotes || '');
-            voteTemplate = voteTemplate.replace('AVERAGE', result[i].average || '');
+            voteTemplate = voteTemplate.replace(/TITLE/g, title);
+            voteTemplate = voteTemplate.replace('INFORMATION', info);
+            voteTemplate = voteTemplate.replace('NO_VOTES', votes);
+            voteTemplate = voteTemplate.replace('AVERAGE', avg);
 
             var hidden = (result[i].numberOfVotes === undefined ? 'hidden' : '');
             voteTemplate = voteTemplate.replace(/HIDDEN_VIEW_VOTES/g, hidden);
@@ -80,5 +85,3 @@ function vote(title) {
         )
     }
 }
-
-

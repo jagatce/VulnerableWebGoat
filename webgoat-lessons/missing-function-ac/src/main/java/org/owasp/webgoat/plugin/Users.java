@@ -48,9 +48,10 @@ public class Users extends Endpoint{
                         HashMap<String,String> userMap = new HashMap<>();
                         userMap.put("first", results.getString(1));
                         userMap.put("last", results.getString(2));
-                        userMap.put("cc", results.getString(3));
-                        userMap.put("ccType", results.getString(4));
-                        userMap.put("cookie", results.getString(5));
+                        // Omit sensitive fields from output
+                        // userMap.put("cc", ...);
+                        // userMap.put("ccType", ...);
+                        // userMap.put("cookie", ...);
                         userMap.put("loginCOunt",Integer.toString(results.getInt(6)));
                         allUsersMap.put(id,userMap);
                     }

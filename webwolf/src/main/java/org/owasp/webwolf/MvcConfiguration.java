@@ -21,7 +21,12 @@ public class MvcConfiguration extends WebMvcConfigurerAdapter {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/files/**").addResourceLocations("file:///" + fileLocatation + "/");
+        // Validate 'fileLocatation' before use
+        if (fileLocatation != null && !fileLocatation.contains("..")) {
+            registry.addResourceHandler("/files/**").addResourceLocations("file:///" + fileLocatation + "/");
+        } else {
+            throw new IllegalArgumentException("Invalid file location");
+        }
         super.addResourceHandlers(registry);
     }
 

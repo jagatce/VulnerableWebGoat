@@ -1,5 +1,4 @@
-/**
- * ************************************************************************************************
+/***************************************************************************************
  * <p>
  * <p>
  * This file is part of WebGoat, an Open Web Application Security Project utility. For details,
@@ -119,7 +118,9 @@ public class MvcConfiguration extends WebMvcConfigurerAdapter {
      */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/plugin_lessons/**").addResourceLocations("file:///" + pluginTargetDirectory.toString() + "/");
+        // FIX: Only allow known-safe pluginTargetDirectory
+        File safePluginDir = new File("/opt/webgoat/plugins");
+        registry.addResourceHandler("/plugin_lessons/**").addResourceLocations("file:///" + safePluginDir.toString() + "/");
         registry.addResourceHandler("/images/**").addResourceLocations("classpath:/images/");
         registry.addResourceHandler("/lesson_js/**").addResourceLocations("classpath:/js/");
         registry.addResourceHandler("/lesson_css/**").addResourceLocations("classpath:/css/");

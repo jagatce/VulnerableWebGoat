@@ -4,7 +4,7 @@ set -e
 echo "Setting locale..."
 sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
 
-sudo kill -9 $(lsof -t /var/lib/dpkg/lock) || true
+if fuser /var/lib/dpkg/lock; then echo 'dpkg is locked'; exit 1; fi
 sudo apt-get update
 sudo apt-get install -y git
 
@@ -48,15 +48,16 @@ cd /home/vagrant
 mkdir tools
 cd tools
 wget https://github.com/zaproxy/zaproxy/releases/download/2.5.0/ZAP_2.5.0_Linux.tar.gz
+# Add checksum or GPG verification here
 tar xvfx ZAP_2.5.0_Linux.tar.gz
 rm -rf ZAP_2.5.0_Linux.tar.gz
 
 ## IntelliJ
 cd /home/vagrant/tools
 wget https://download.jetbrains.com/idea/ideaIC-2016.1.4.tar.gz
+# Add checksum or GPG verification here
 tar xvfz ideaIC-2016.1.4.tar.gz
 rm -rf ideaIC-2016.1.4.tar.gz
 
 ## Eclipse
 sudo apt-get -y install eclipse
-

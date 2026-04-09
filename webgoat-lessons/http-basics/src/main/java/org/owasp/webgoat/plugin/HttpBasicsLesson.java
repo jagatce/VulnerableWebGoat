@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.util.HtmlUtils;
 
 import java.io.IOException;
 
@@ -55,7 +56,7 @@ public class HttpBasicsLesson extends AssignmentEndpoint {
         if (!person.toString().equals("")) {
             return trackProgress(success()
                 .feedback("http-basics.reversed")
-                .feedbackArgs(new StringBuffer(person).reverse().toString())
+                .feedbackArgs(HtmlUtils.htmlEscape(new StringBuffer(person).reverse().toString()))
                 .build());
         } else {
             return trackProgress(failed().feedback("http-basics.empty").build());

@@ -38,7 +38,8 @@ $(document).ready(function () {
     })
     $(".checkoutCode").on("blur", function () {
         var checkoutCode = $(".checkoutCode").val();
-        $.get("challenge-store/coupons/" + checkoutCode, function (result, status) {
+        var code = /^[A-Za-z0-9]{1,30}$/.test(checkoutCode) ? checkoutCode : '';
+        $.get("challenge-store/coupons/" + code, function (result, status) {
             var discount = result.discount;
             if (discount > 0) {
                 $('#discount').text(discount);

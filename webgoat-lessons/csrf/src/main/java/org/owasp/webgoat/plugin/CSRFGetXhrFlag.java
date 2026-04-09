@@ -33,29 +33,25 @@ public class CSRFGetXhrFlag extends Endpoint {
 
         Map<String,Object> response = new HashMap<>();
 
-        String host = (req.getHeader("host") == null) ? "NULL" : req.getHeader("host");
-//        String origin = (req.getHeader("origin") == null) ? "NULL" : req.getHeader("origin");
-//        Integer serverPort = (req.getServerPort() < 1) ? 0 : req.getServerPort();
-//        String serverName = (req.getServerName() == null) ? "NULL" : req.getServerName();
-        String referer = (req.getHeader("referer") == null) ? "NULL" : req.getHeader("referer");
-        String[] refererArr = referer.split("/");
+        // Recommended: Use Spring Security's CSRF protection, which checks Origin header and CSRF token.
+        // Example:
+        // - Require and validate a CSRF token parameter/value in the request session.
+        // - Validate both Origin and Referer headers against trusted origins/hosts.
+        // See: https://docs.spring.io/spring-security/site/docs/current/reference/html5/#csrf
 
-        if (referer.equals("NULL") && req.getParameter("csrf").equals("true")) {
+        // Example placeholder implementation
+        String csrfTokenFromSession = (String) req.getSession().getAttribute("CSRF_TOKEN");
+        String csrfTokenFromRequest = req.getParameter("csrfToken");
+        if (csrfTokenFromSession != null && csrfTokenFromSession.equals(csrfTokenFromRequest)) {
             Random random = new Random();
             userSessionData.setValue("csrf-get-success", random.nextInt(65536));
             response.put("success",true);
             response.put("message",pluginMessages.getMessage("csrf-get-null-referer.success"));
             response.put("flag",userSessionData.getValue("csrf-get-success"));
-        }  else if (refererArr[2].equals(host)) {
-            response.put("success", false);
-            response.put("message", "Appears the request came from the original host");
-            response.put("flag", null);
         } else {
-            Random random = new Random();
-            userSessionData.setValue("csrf-get-success", random.nextInt(65536));
-            response.put("success",true);
-            response.put("message",pluginMessages.getMessage("csrf-get-other-referer.success"));
-            response.put("flag",userSessionData.getValue("csrf-get-success"));
+            response.put("success", false);
+            response.put("message", "CSRF validation failed");
+            response.put("flag", null);
         }
 
         return response;

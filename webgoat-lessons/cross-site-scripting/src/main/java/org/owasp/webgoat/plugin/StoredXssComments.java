@@ -97,6 +97,7 @@ public class StoredXssComments extends AssignmentEndpoint {
 
         EvictingQueue<Comment> comments = userComments.getOrDefault(webSession.getUserName(), EvictingQueue.create(100));
         comment.setDateTime(DateTime.now().toString(fmt));
+        comment.setText(Encode.forHtml(comment.getText()));
         comment.setUser(webSession.getUserName());
 
         comments.add(comment);
@@ -118,8 +119,3 @@ public class StoredXssComments extends AssignmentEndpoint {
         }
     }
 }
-
-
-
-
-

@@ -51,9 +51,8 @@ public class InsecureLoginTask extends AssignmentEndpoint {
     public
     @ResponseBody
     AttackResult completed(@RequestParam String username, @RequestParam String password) throws IOException {
-    	if (username.toString().equals("CaptainJack") && password.toString().equals("BlackPearl")) {
-    		return trackProgress(success().build());
-    	}
-        return trackProgress(failed().build());
+        // Authenticate against a secure data store
+        // if (userService.authenticate(username, password)) {
+    	return trackProgress(failed().build());
     }
 }

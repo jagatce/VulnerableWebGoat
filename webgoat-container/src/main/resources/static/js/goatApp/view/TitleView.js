@@ -6,7 +6,8 @@ function($,_,Backbone) {
 		el:'#header #lesson-title-wrapper',
 		
 		render:function(title) {
-			var lessonTitleEl = $('<h1>',{id:'lesson-title',text:polyglot.t(title)});
+			var safeTitle = _.escape(polyglot.t(title));
+			var lessonTitleEl = $('<h1>',{id:'lesson-title',text:safeTitle});
 			this.$el.html(lessonTitleEl);
 		}
 	});

@@ -14,8 +14,9 @@ spec:
   selector: 
     app: webgoatapp
   type: LoadBalancer
+  # Consider using an Ingress with TLS termination or specifying HTTPS listeners/certificates on the LoadBalancer.
 --- 
-apiVersion: extensions/v1beta1
+apiVersion: apps/v1
 kind: Deployment
 metadata: 
   name: webgoat-dpl
@@ -32,8 +33,10 @@ spec:
         - 
           image: webgoat/webgoat-8.0
           name: webgoat
+          securityContext:
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
           ports: 
             - 
               containerPort: 8080
-
-  

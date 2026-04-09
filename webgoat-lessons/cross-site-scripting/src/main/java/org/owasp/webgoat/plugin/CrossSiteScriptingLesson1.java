@@ -1,4 +1,3 @@
-
 package org.owasp.webgoat.plugin;
 
 import org.owasp.webgoat.assignments.AssignmentEndpoint;
@@ -49,7 +48,9 @@ public class CrossSiteScriptingLesson1 extends AssignmentEndpoint {
 
 	@RequestMapping(method = RequestMethod.POST)
 	public @ResponseBody AttackResult completed(@RequestParam String answer_xss_1, HttpServletRequest request) throws IOException {
-	    if (answer_xss_1.toString().toLowerCase().equals("yes")) {
+	    // Encode or validate answer_xss_1 before further use
+	    String safeInput = org.owasp.encoder.Encode.forHtml(answer_xss_1);
+	    if (safeInput.toLowerCase().equals("yes")) {
 	        return trackProgress(success().build());
 	    } else {
 	        return trackProgress(failed().feedback("xss.lesson1.failure").build());

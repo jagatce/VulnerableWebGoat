@@ -9,7 +9,8 @@ import com.thoughtworks.xstream.io.HierarchicalStreamWriter;
 public class CatchAllConverter implements Converter {
 
     public boolean canConvert(Class clazz) {
-        return true;
+        // Only allow safe class types, e.g.:
+        return clazz == MySafeClass.class;
     }
 
     public void marshal(Object value, HierarchicalStreamWriter writer, MarshallingContext context) {

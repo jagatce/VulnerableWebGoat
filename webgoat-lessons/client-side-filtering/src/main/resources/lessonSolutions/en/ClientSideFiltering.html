@@ -51,15 +51,10 @@ even if it is hidden it is easy to find the sensitive date. In this
 stage you will add a filter to the XPath queries. In this file you will find 
 following construct:<br><br></p>
 <code>
-	StringBuffer sb = new StringBuffer();<br>
-	
-	sb.append("/Employees/Employee/UserID | ");<br>
-	sb.append("/Employees/Employee/FirstName | ");<br>
-	sb.append("/Employees/Employee/LastName | ");<br>
-	sb.append("/Employees/Employee/SSN | ");<br>
-	sb.append("/Employees/Employee/Salary ");<br>
-	
-	String expression = sb.toString();<br>
+// Only include authorized fields, e.g.:
+// sb.append("/Employees/Employee/UserID | ");
+// sb.append("/Employees/Employee/FirstName | ");
+// sb.append("/Employees/Employee/LastName ");
 </code>
 <p>
 This string will be used for the XPath query. You have to guarantee that a manger only 

@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -24,7 +25,11 @@ public class CSRFConfirmFlag1 extends AssignmentEndpoint {
     UserSessionData userSessionData;
 
     @PostMapping(produces = {"application/json"})
-    public @ResponseBody AttackResult completed(String confirmFlagVal) {
+    public @ResponseBody AttackResult completed(String confirmFlagVal, @RequestParam("_csrf") String csrfToken, HttpServletRequest request) {
+        String sessionToken = (String) request.getSession().getAttribute("_csrf"); // or however token is stored
+        if(sessionToken == null || !csrfToken.equals(sessionToken)) {
+            return failed().feedback("CSRF validation failed.").build();
+        }
 
         if (confirmFlagVal.equals(userSessionData.getValue("csrf-get-success").toString())) {
             return success().feedback("csrf-get-null-referer.success").output("Correct, the flag was " + userSessionData.getValue("csrf-get-success")).build();

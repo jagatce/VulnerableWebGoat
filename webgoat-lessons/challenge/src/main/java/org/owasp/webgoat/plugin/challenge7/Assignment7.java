@@ -77,11 +77,5 @@ public class Assignment7 extends AssignmentEndpoint {
         return success().feedback("email.send").feedbackArgs(email).build();
     }
 
-    @RequestMapping(method = GET, value = "/.git", produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)
-    @ResponseBody
-    @SneakyThrows
-    public ClassPathResource git() {
-        return new ClassPathResource("challenge7/git.zip");
-    }
+    // Removed endpoint that exposes application source code or the .git archive.
 }
-
