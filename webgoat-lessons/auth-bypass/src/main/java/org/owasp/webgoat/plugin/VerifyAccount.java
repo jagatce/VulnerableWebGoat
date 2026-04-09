@@ -50,14 +50,22 @@ public class VerifyAccount extends AssignmentEndpoint {
         }
 
         // else
-        if (verificationHelper.verifyAccount(new Integer(userId),(HashMap)submittedAnswers)) {
-            userSessionData.setValue("account-verified-id", userId);
-            return trackProgress(success()
-            .feedback("verify-account.success")
-            .build());
-        } else {
+        try {
+            int id = Integer.parseInt(userId);
+            if (verificationHelper.verifyAccount(id, (HashMap)submittedAnswers)) {
+                userSessionData.setValue("account-verified-id", userId);
+                return trackProgress(success()
+                .feedback("verify-account.success")
+                .build());
+            } else {
+                return trackProgress(failed()
+                .feedback("verify-account.failed")
+                .build());
+            }
+        } catch (NumberFormatException e) {
             return trackProgress(failed()
             .feedback("verify-account.failed")
+            .output("Invalid userId format.")
             .build());
         }
 

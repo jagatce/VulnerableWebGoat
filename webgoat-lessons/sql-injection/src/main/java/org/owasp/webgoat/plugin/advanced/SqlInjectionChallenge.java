@@ -46,9 +46,9 @@ public class SqlInjectionChallenge extends AssignmentEndpoint {
             Connection connection = DatabaseUtilities.getConnection(webSession);
             checkDatabase(connection);
 
-            String checkUserQuery = "select userid from " + USERS_TABLE_NAME + " where userid = '" + username_reg + "'";
-            Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery(checkUserQuery);
+            PreparedStatement statement = connection.prepareStatement("select userid from " + USERS_TABLE_NAME + " where userid = ?");
+            statement.setString(1, username_reg);
+            ResultSet resultSet = statement.executeQuery();
 
             if (resultSet.next()) {
                 attackResult = failed().feedback("user.exists").feedbackArgs(username_reg).build();
@@ -133,4 +133,3 @@ public class SqlInjectionChallenge extends AssignmentEndpoint {
     }
 
 }
-

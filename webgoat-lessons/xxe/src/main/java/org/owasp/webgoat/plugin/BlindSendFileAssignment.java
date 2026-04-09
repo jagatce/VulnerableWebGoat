@@ -76,6 +76,8 @@ public class BlindSendFileAssignment extends AssignmentEndpoint {
         }
 
         try {
+            // Harden XML parser to prevent XXE in comments.parseXml
+            // Example for DocumentBuilderFactory: factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
             Comment comment = comments.parseXml(commentStr);
             comments.addComment(comment, false);
         } catch (Exception e) {

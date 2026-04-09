@@ -90,6 +90,7 @@
                                   method="POST" name="review-form"
                                   successCallback=""
                                   action="/WebGoat/csrf/review">
+                                <input type="hidden" name="csrf_token" value="${csrfToken}" />
                                 <input class="form-control" id="reviewText" name="reviewText" placeholder="Add a Review"
                                        type="text"/>
                                 <input class="form-control" id="reviewStars" name="stars" type="text"/>
@@ -143,6 +144,7 @@
                               prepareData="feedback"
                               action="/WebGoat/csrf/feedback/message"
                               contentType="application/json">
+                            <input type="hidden" name="csrf_token" value="${csrfToken}"/>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">

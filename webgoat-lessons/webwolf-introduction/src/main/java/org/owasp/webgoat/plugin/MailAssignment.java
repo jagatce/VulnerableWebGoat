@@ -30,6 +30,9 @@ public class MailAssignment extends AssignmentEndpoint {
     @PostMapping("send")
     @ResponseBody
     public AttackResult sendEmail(@RequestParam String email) {
+        if (!email.contains("@")) {
+            return trackProgress(failed().feedback("webwolf.invalid_email").feedbackArgs(email).build());
+        }
         String username = email.substring(0, email.indexOf("@"));
         if (username.equals(getWebSession().getUserName())) {
             Email mailEvent = Email.builder()

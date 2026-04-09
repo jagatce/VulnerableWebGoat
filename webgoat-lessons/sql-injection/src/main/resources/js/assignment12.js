@@ -50,10 +50,10 @@ function getServers(column) {
             }
             server = server.replace('ONLINE', status);
             server = server.replace('STATUS', status);
-            server = server.replace('HOSTNAME', result[i].hostname);
-            server = server.replace('IP', result[i].ip);
-            server = server.replace('MAC', result[i].mac);
-            server = server.replace('DESCRIPTION', result[i].description);
+            server = server.replace('HOSTNAME', $('<div>').text(result[i].hostname).html());
+            server = server.replace('IP', $('<div>').text(result[i].ip).html());
+            server = server.replace('MAC', $('<div>').text(result[i].mac).html());
+            server = server.replace('DESCRIPTION', $('<div>').text(result[i].description).html());
             $("#servers").append(server);
         }
 

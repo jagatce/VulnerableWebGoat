@@ -30,7 +30,7 @@ function($,
         showAssignments: function() {
             this.$el.html('');
             var t = _.template(this.template);
-            this.$el.html(t({"assignments" : this.model.toJSON()}));
+            this.$el.html(t({"assignments" : _.escape(this.model.toJSON())}));
         },
 
 		render: function() {

@@ -138,8 +138,10 @@
         <!-- modify the action to point to the intended endpoint -->
         <form class="attack-form" accept-charset="UNKNOWN" id="view-other"
               method="GET" name="view-other-profile"
-              action="/WebGoat/IDOR/profile/{userId}"
+              action="/WebGoat/IDOR/profile/me"
               enctype="application/json;charset=UTF-8">
+        <!-- On the server, validate that the current user is authorized to view the referenced profile -->
+
             <script th:src="@{/lesson_js/idor.js}" />
 
             <input name="View Profile" value="View Profile" type="submit" />
@@ -163,8 +165,10 @@
         <!-- modify the action to point to the intended endpoint -->
         <form class="attack-form" accept-charset="UNKNOWN" id="edit-other"
               method="GET" name="edit-other-profile"
-              action="/WebGoat/IDOR/profile/{userId}"
+              action="/WebGoat/IDOR/profile/me"
               enctype="application/json;charset=UTF-8">
+        <!-- On the server, validate the user is authorized for this action -->
+
             <script th:src="@{/lesson_js/idor.js}" />
 
             <input name="View Profile" value="View Profile" type="submit" />

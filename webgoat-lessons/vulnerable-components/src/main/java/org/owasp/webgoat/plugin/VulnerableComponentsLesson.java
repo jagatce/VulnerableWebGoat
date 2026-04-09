@@ -83,6 +83,9 @@ public class VulnerableComponentsLesson extends AssignmentEndpoint {
 
         try {
 //        	System.out.println("Payload:" + payload);
+            // Secure configuration:
+            xstream.addPermission(com.thoughtworks.xstream.security.NoTypePermission.NONE);
+            xstream.allowTypes(new Class[] { Contact.class });
             Contact expl = (Contact) xstream.fromXML(payload);
             return trackProgress(success().feedback("vulnerable-components.fromXML").feedbackArgs(expl.toString()).build());
 

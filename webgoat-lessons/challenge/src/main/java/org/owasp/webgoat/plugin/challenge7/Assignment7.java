@@ -21,6 +21,8 @@ import javax.servlet.http.HttpServletRequest;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.LocalDateTime;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 import static org.owasp.webgoat.plugin.Flag.FLAGS;
 import static org.springframework.web.bind.annotation.RequestMethod.GET;
@@ -63,14 +65,17 @@ public class Assignment7 extends AssignmentEndpoint {
     public AttackResult sendPasswordResetLink(@RequestParam String email, HttpServletRequest request) throws URISyntaxException {
         if (StringUtils.hasText(email)) {
             String username = email.substring(0, email.indexOf("@"));
+            // Validate user and do not expose username directly
+            String processedRecipient = email; // Use actual email address for recipient
+            String encodedUsername = Base64.getUrlEncoder().encodeToString(username.getBytes(StandardCharsets.UTF_8));
             if (StringUtils.hasText(username)) {
                 URI uri = new URI(request.getRequestURL().toString());
                 Email mail = Email.builder()
-                        .title("Your password reset link for challenge 7")
-                        .contents(String.format(TEMPLATE, uri.getScheme() + "://" + uri.getHost(), new PasswordResetLink().createPasswordReset(username, "webgoat")))
-                        .sender("password-reset@webgoat-cloud.net")
-                        .recipient(username)
-                        .time(LocalDateTime.now()).build();
+                    .title("Your password reset link for challenge 7")
+                    .contents(String.format(TEMPLATE, uri.getScheme() + "://" + uri.getHost(), new PasswordResetLink().createPasswordReset(encodedUsername, "webgoat")))
+                    .sender("password-reset@webgoat-cloud.net")
+                    .recipient(processedRecipient)
+                    .time(LocalDateTime.now()).build();
                 restTemplate.postForEntity(webWolfMailURL, mail, Object.class);
             }
         }
@@ -84,4 +89,3 @@ public class Assignment7 extends AssignmentEndpoint {
         return new ClassPathResource("challenge7/git.zip");
     }
 }
-

@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 /**
  * @author nbaars
@@ -28,7 +29,8 @@ public class UserService implements UserDetailsService {
 
 
     public void addUser(String username, String password) {
-        userRepository.save(new WebGoatUser(username, password));
+        String hashed = new BCryptPasswordEncoder().encode(password);
+        userRepository.save(new WebGoatUser(username, hashed ));
     }
 
 

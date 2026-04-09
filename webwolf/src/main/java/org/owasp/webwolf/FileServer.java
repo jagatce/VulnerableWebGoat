@@ -39,7 +39,14 @@ public class FileServer {
         WebGoatUser user = (WebGoatUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         File destinationDir = new File(fileLocatation, user.getUsername());
         destinationDir.mkdirs();
-        myFile.transferTo(new File(destinationDir, myFile.getOriginalFilename()));
+        String safeFilename = java.nio.file.Paths.get(myFile.getOriginalFilename()).getFileName().toString();
+        if (!safeFilename.matches("[a-zA-Z0-9._-]+")) {
+            throw new IllegalArgumentException("Invalid filename");
+        }
+        if (!safeFilename.endsWith(".txt") && !safeFilename.endsWith(".jpg")) {
+            throw new IllegalArgumentException("Invalid file type");
+        }
+        myFile.transferTo(new File(destinationDir, safeFilename));
         log.debug("File saved to {}", new File(destinationDir, myFile.getOriginalFilename()));
         Files.touch(new File(destinationDir, user.getUsername() + "_changed"));
 

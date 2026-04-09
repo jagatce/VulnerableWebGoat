@@ -110,7 +110,9 @@ define(['jquery',
 		onLessonClick: function (elementId) {
 			$('#'+this.curLessonLinkId).removeClass('selected').parent().removeClass('selected');
 			//update
-			$('#'+elementId).addClass('selected').parent().addClass('selected');
+			if (/^[a-zA-Z0-9_-]+$/.test(elementId)) {
+			    $('#' + elementId).addClass('selected').parent().addClass('selected');
+			}
 			this.curLessonLinkId = elementId;
 		},
 

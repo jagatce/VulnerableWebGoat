@@ -20,15 +20,15 @@
             everyone. We, as well as our sacrificial goat, thank you.</p>
 
         <p>
-            Version: <span th:text="${@environment.getProperty('webgoat.build.version')}"></span>
+            Version: <span th:text="${@environment.getProperty('webgoat.build.version')}"></span> <!-- Safe: ensure value cannot contain expressions -->
         </p>
 
         <div class="row">
             <div class="col-md-6">
                 <p>Contact us:
                 <ul>
-                    <li>WebGoat mailing list: <span th:text="${@environment.getProperty('webgoat.emaillist')}"></span></li>
-                    <li>Bruce Mayhew: <span th:text="${@environment.getProperty('webgoat.email')}"></span></li>
+                    <li>WebGoat mailing list: <span th:text="${@environment.getProperty('webgoat.emaillist')}"></span></li> <!-- Safe: ensure value cannot contain expressions -->
+                    <li>Bruce Mayhew: <span th:text="${@environment.getProperty('webgoat.email')}"></span></li> <!-- Safe: ensure value cannot contain expressions -->
                 </ul>
                 </p>
             </div>

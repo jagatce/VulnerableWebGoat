@@ -86,9 +86,8 @@
                                         "arn:aws:s3:::codepipeline-*"
                                     ],
                                     "Action": [
-                                        "s3:Put*",
-                                        "s3:Get*",
-                                        "s3:List*"
+                                        "s3:GetObject",
+                                        "s3:PutObject"
                                     ]
                                 }
                             ]

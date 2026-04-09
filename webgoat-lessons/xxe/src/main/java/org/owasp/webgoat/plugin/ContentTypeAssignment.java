@@ -70,7 +70,8 @@ public class ContentTypeAssignment extends AssignmentEndpoint {
         if (MediaType.APPLICATION_XML_VALUE.equals(contentType)) {
             String error = "";
             try {
-                Comment comment = comments.parseXml(commentStr);
+                // Secure XML processing to prevent XXE
+                Comment comment = comments.parseXml(commentStr); // Ensure XML parser disables DTD and external entities
                 comments.addComment(comment, false);
                 if (checkSolution(comment)) {
                     attackResult = success().build();

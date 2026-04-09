@@ -247,6 +247,8 @@
 
             var insertImage = function() {
                 var url = urlInput.val();
+                // Basic validation: block javascript and data URLs
+                if (!/^https?:\/\//.test(url)) { alert('Invalid image URL'); return; }
                 urlInput.val(initialValue);
                 self.editor.currentView.element.focus();
                 if (caretBookmark) {
@@ -302,13 +304,14 @@
 
             var insertLink = function() {
                 var url = urlInput.val();
+                // Basic validation: block javascript and data URLs
+                if (!/^https?:\/\//.test(url)) { alert('Invalid link URL'); return; }
                 urlInput.val(initialValue);
                 self.editor.currentView.element.focus();
                 if (caretBookmark) {
                     self.editor.composer.selection.setBookmark(caretBookmark);
                     caretBookmark = null;
                 }
-
                 var newWindow = targetInput.prop("checked");
                 self.editor.composer.commands.exec("createLink", {
                     'href' : url,

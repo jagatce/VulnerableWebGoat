@@ -1,5 +1,5 @@
 define(['jquery',
-    'libs/jquery-vuln',
+    'libs/jquery',
     'jqueryui',
     'underscore',
     'backbone',

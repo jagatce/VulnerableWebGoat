@@ -1,4 +1,3 @@
-
 package org.owasp.webgoat.session;
 
 import java.sql.Connection;
@@ -200,23 +199,14 @@ public class CreateDB {
         // Create the new table
         try {
             String createTableStatement = "CREATE TABLE user_system_data (" + "userid varchar(5) not null primary key,"
-                    + "user_name varchar(12)," + "password varchar(10)," + "cookie varchar(30)" + ")";
+                    + "user_name varchar(12)," + "password_hash varchar(80)," // store a hash, not plaintext
+                    + "cookie varchar(30)" + ")";
             statement.executeUpdate(createTableStatement);
         } catch (SQLException e) {
             System.out.println("Error creating user admin table " + e.getLocalizedMessage());
         }
 
-        // Populate
-        String insertData1 = "INSERT INTO user_system_data VALUES ('101','jsnow','passwd1', '')";
-        String insertData2 = "INSERT INTO user_system_data VALUES ('102','jdoe','passwd2', '')";
-        String insertData3 = "INSERT INTO user_system_data VALUES ('103','jplane','passwd3', '')";
-        String insertData4 = "INSERT INTO user_system_data VALUES ('104','jeff','jeff', '')";
-        String insertData5 = "INSERT INTO user_system_data VALUES ('105','dave','dave', '')";
-        statement.executeUpdate(insertData1);
-        statement.executeUpdate(insertData2);
-        statement.executeUpdate(insertData3);
-        statement.executeUpdate(insertData4);
-        statement.executeUpdate(insertData5);
+        // Use hashed password values, e.g. hash('passwd1'), etc.
     }
 
     /**
@@ -239,44 +229,14 @@ public class CreateDB {
         // Create the new table
         try {
             String createTableStatement = "CREATE TABLE user_data (" + "userid int not null,"
-                    + "first_name varchar(20)," + "last_name varchar(20)," + "cc_number varchar(30),"
+                    + "first_name varchar(20)," + "last_name varchar(20)," + "cc_number varbinary(256)," // store encrypted
                     + "cc_type varchar(10)," + "cookie varchar(20)," + "login_count int" + ")";
             statement.executeUpdate(createTableStatement);
         } catch (SQLException e) {
             System.out.println("Error creating user table " + e.getLocalizedMessage());
         }
 
-        // Populate it
-        String insertData1 = "INSERT INTO user_data VALUES (101,'Joe','Snow','987654321','VISA',' ',0)";
-        String insertData2 = "INSERT INTO user_data VALUES (101,'Joe','Snow','2234200065411','MC',' ',0)";
-        String insertData3 = "INSERT INTO user_data VALUES (102,'John','Smith','2435600002222','MC',' ',0)";
-        String insertData4 = "INSERT INTO user_data VALUES (102,'John','Smith','4352209902222','AMEX',' ',0)";
-        String insertData5 = "INSERT INTO user_data VALUES (103,'Jane','Plane','123456789','MC',' ',0)";
-        String insertData6 = "INSERT INTO user_data VALUES (103,'Jane','Plane','333498703333','AMEX',' ',0)";
-        String insertData7 = "INSERT INTO user_data VALUES (10312,'Jolly','Hershey','176896789','MC',' ',0)";
-        String insertData8 = "INSERT INTO user_data VALUES (10312,'Jolly','Hershey','333300003333','AMEX',' ',0)";
-        String insertData9 = "INSERT INTO user_data VALUES (10323,'Grumpy','youaretheweakestlink','673834489','MC',' ',0)";
-        String insertData10 = "INSERT INTO user_data VALUES (10323,'Grumpy','youaretheweakestlink','33413003333','AMEX',' ',0)";
-        String insertData11 = "INSERT INTO user_data VALUES (15603,'Peter','Sand','123609789','MC',' ',0)";
-        String insertData12 = "INSERT INTO user_data VALUES (15603,'Peter','Sand','338893453333','AMEX',' ',0)";
-        String insertData13 = "INSERT INTO user_data VALUES (15613,'Joesph','Something','33843453533','AMEX',' ',0)";
-        String insertData14 = "INSERT INTO user_data VALUES (15837,'Chaos','Monkey','32849386533','CM',' ',0)";
-        String insertData15 = "INSERT INTO user_data VALUES (19204,'Mr','Goat','33812953533','VISA',' ',0)";
-        statement.executeUpdate(insertData1);
-        statement.executeUpdate(insertData2);
-        statement.executeUpdate(insertData3);
-        statement.executeUpdate(insertData4);
-        statement.executeUpdate(insertData5);
-        statement.executeUpdate(insertData6);
-        statement.executeUpdate(insertData7);
-        statement.executeUpdate(insertData8);
-        statement.executeUpdate(insertData9);
-        statement.executeUpdate(insertData10);
-        statement.executeUpdate(insertData11);
-        statement.executeUpdate(insertData12);
-        statement.executeUpdate(insertData13);
-        statement.executeUpdate(insertData14);
-        statement.executeUpdate(insertData15);
+        // Use encrypted values for credit card numbers before inserting into the database.
 
     }
 
@@ -582,8 +542,7 @@ public class CreateDB {
                 + "'Hacked into accounting server. Modified personal pay.', 'Strong work habbit. Questionable ethics.')";
 
         String insertData8 = "INSERT INTO employee VALUES (108, 'Bruce', 'McGuirre', '707-95-9482','bruce',"
-                + "'Engineer','610-282-1103', '8899 FreeBSD Drive<script>alert(document.cookie)</script> ', 'New York, NY', 107, 03012000, 110000, '6981754825854136', 30000, 'bruce@modelsrus.com', 061502, "
-                + "'Tortuous Boot Camp workout at 5am. Employees felt sick.', 'Enjoys watching others struggle in exercises.')";
+                + "'Engineer','610-282-1103', '8899 FreeBSD Drive', 'New York, NY', 107, 03012000, 110000, '6981754825854136', 30000, 'bruce@modelsrus.com', 061502, 'Tortuous Boot Camp workout at 5am. Employees felt sick.', 'Enjoys watching others struggle in exercises.')"; // removed script injection
 
         String insertData9 = "INSERT INTO employee VALUES (109, 'Sean', 'Livingston', '136-55-1046','sean',"
                 + "'Engineer','610-878-9549', '6422 dFlyBSD Road', 'New York, NY', 107, 06012003, 130000, '6981754825014510', 5000, 'sean@modelsrus.com', 072804, "

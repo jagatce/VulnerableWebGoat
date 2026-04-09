@@ -119,5 +119,3 @@ Resources:
               OutputArtifacts:
                 - Name: MyBuild
               RunOrder: '2'
-
-

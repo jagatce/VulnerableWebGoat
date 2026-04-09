@@ -2074,8 +2074,8 @@ var requirejs, require, define;
      * @param {String} text the text to execute/evaluate.
      */
     req.exec = function (text) {
-        /*jslint evil: true */
-        return eval(text);
+        // Do not use eval. Instead, handle module execution securely, or throw error if text is not verified.
+        return undefined; // Patch: remove dangerous execution.
     };
 
     //Set up with config info.

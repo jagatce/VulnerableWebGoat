@@ -24,12 +24,16 @@ public class CSRFConfirmFlag1 extends AssignmentEndpoint {
     UserSessionData userSessionData;
 
     @PostMapping(produces = {"application/json"})
-    public @ResponseBody AttackResult completed(String confirmFlagVal) {
-
-        if (confirmFlagVal.equals(userSessionData.getValue("csrf-get-success").toString())) {
-            return success().feedback("csrf-get-null-referer.success").output("Correct, the flag was " + userSessionData.getValue("csrf-get-success")).build();
+    public @ResponseBody AttackResult completed(String confirmFlagVal, HttpServletRequest request) {
+        String origin = request.getHeader("Origin");
+        String referer = request.getHeader("Referer");
+        if ((origin != null && origin.equals("https://trusteddomain.org")) || (referer != null && referer.startsWith("https://trusteddomain.org"))) {
+            if (confirmFlagVal.equals(userSessionData.getValue("csrf-get-success").toString())) {
+                return success().feedback("csrf-get-null-referer.success").output("Correct, the flag was " + userSessionData.getValue("csrf-get-success")).build();
+            }
+            return failed().feedback("").build();
+        } else {
+            return failed().feedback("Invalid request origin").build();
         }
-
-        return  failed().feedback("").build();
     }
 }

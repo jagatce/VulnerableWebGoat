@@ -59,9 +59,10 @@ public class Salaries extends Endpoint {
 
         sb.append("/Employees/Employee/UserID | ");
         sb.append("/Employees/Employee/FirstName | ");
-        sb.append("/Employees/Employee/LastName | ");
-        sb.append("/Employees/Employee/SSN | ");
-        sb.append("/Employees/Employee/Salary ");
+        sb.append("/Employees/Employee/LastName ");
+        // sb.append("/Employees/Employee/SSN | ");
+        // sb.append("/Employees/Employee/Salary ");
+        // Only include non-sensitive fields such as UserID, FirstName, and LastName
 
         String expression = sb.toString();
 

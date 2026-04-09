@@ -1,4 +1,3 @@
-
 package org.owasp.webgoat.session;
 
 import java.sql.Connection;
@@ -109,7 +108,7 @@ public class DatabaseUtilities
 		if (context.getDatabaseConnectionString().contains("hsqldb")) return getHsqldbConnection(user, context);
 
 		String userPrefix = context.getDatabaseUser();
-		String password = context.getDatabasePassword();
+		String password = System.getenv("DB_PASSWORD"); // Or use a secure secrets manager
 		String url = context.getDatabaseConnectionString();
 		return DriverManager.getConnection(url, userPrefix + "_" + user, password);
 		} catch (ClassNotFoundException cnfe)

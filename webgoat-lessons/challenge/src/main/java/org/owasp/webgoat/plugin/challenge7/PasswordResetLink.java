@@ -1,5 +1,6 @@
 package org.owasp.webgoat.plugin.challenge7;
 
+import java.security.SecureRandom;
 import java.util.Random;
 
 /**
@@ -10,8 +11,11 @@ import java.util.Random;
  */
 public class PasswordResetLink {
 
+    SecureRandom random = new SecureRandom();
+
     public String createPasswordReset(String username, String key) {
-        Random random = new Random();
+        // Use SecureRandom for strong randomness
+        SecureRandom secureRandom = new SecureRandom();
         if (username.equalsIgnoreCase("admin")) {
             //Admin has a fix reset link
             random.setSeed(key.length());

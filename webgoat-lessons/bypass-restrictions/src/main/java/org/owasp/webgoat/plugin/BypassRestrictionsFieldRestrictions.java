@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
+import java.util.Arrays;
 
 /**
  * *************************************************************************************************
@@ -51,24 +52,18 @@ public class BypassRestrictionsFieldRestrictions extends AssignmentEndpoint {
     public
     @ResponseBody
     AttackResult completed(@RequestParam String select, @RequestParam String radio, @RequestParam String checkbox, @RequestParam String shortInput) throws IOException {
-    	if (select.toString().equals("option1") || select.toString().equals("option2")) {
-        return trackProgress(failed().build());
-      }
-      if (radio.toString().equals("option1") || radio.toString().equals("option2")) {
-        return trackProgress(failed().build());
-      }
-      if (checkbox.toString().equals("on") || checkbox.toString().equals("off")) {
-        return trackProgress(failed().build());
-      }
-      if (shortInput.toString().length() <= 5) {
-        return trackProgress(failed().build());
-      }
-      /*if (disabled == null) {
-        return trackProgress(failed().build());
-      }
-      if (submit.toString().equals("submit")) {
-        return trackProgress(failed().build());
-      }*/
+        if (!Arrays.asList("option1", "option2").contains(select)) {
+            return trackProgress(failed().build());
+        }
+        if (!Arrays.asList("option1", "option2").contains(radio)) {
+            return trackProgress(failed().build());
+        }
+        if (!Arrays.asList("on", "off").contains(checkbox)) {
+            return trackProgress(failed().build());
+        }
+        if (shortInput == null || shortInput.length() > 50 || !shortInput.matches("^[a-zA-Z0-9]*$")) {
+            return trackProgress(failed().build());
+        }
         return trackProgress(success().build());
     }
 }
